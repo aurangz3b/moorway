@@ -2,7 +2,47 @@
 
 A fast, native **macOS (Apple Silicon)** & **Android** continuity suite — transfer files, mirror your phone with Mac speaker audio, control media and volume, sync clipboards, reply to notifications, use your phone as a remote trackpad, and share USB internet without installing Homebrew or CLI tools.
 
-👉 **[Download Latest Beta (`v0.1.0-beta`)](https://github.com/aurangz3b/pulsebridge-releases/releases/latest)**
+<p align="center">
+  <a href="https://github.com/aurangz3b/pulsebridge-releases/releases/latest"><strong>👉 Download Latest Beta (<code>v0.1.0-beta</code>)</strong></a>
+</p>
+
+<p align="center">
+  <img src="assets/file-browser-transfer.png" alt="PulseBridge Dual-Pane File Browser" width="100%" />
+</p>
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="55%">
+      <img src="assets/screen-mirror-desktop.png" alt="Floating Screen Mirror on macOS" width="100%" /><br/>
+      <sub><strong>Floating Screen Mirror</strong></sub>
+    </td>
+    <td align="center" width="45%">
+      <img src="assets/scrcpy-controls.png" alt="Mirroring & Mac Speaker Audio Controls" width="320" /><br/>
+      <sub><strong>Mirroring &amp; Mac Speaker Audio Controls</strong></sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" width="38%">
+      <img src="assets/wireless-adb.png" alt="1-Click Wireless ADB Popover" width="290" /><br/>
+      <sub><strong>1-Click Wireless ADB</strong></sub>
+    </td>
+    <td align="center" width="31%">
+      <img src="assets/android-companion-1.png" alt="PulseBridge Companion Remote Trackpad" width="240" /><br/>
+      <sub><strong>Remote Trackpad &amp; Keyboard</strong></sub>
+    </td>
+    <td align="center" width="31%">
+      <img src="assets/android-companion-2.png" alt="PulseBridge Companion Mac Actions" width="240" /><br/>
+      <sub><strong>Mac Actions &amp; Clipboard History</strong></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -35,7 +75,7 @@ A fast, native **macOS (Apple Silicon)** & **Android** continuity suite — tran
    xattr -cr "/Applications/PulseBridge.app"
    ```
    *(Alternatively, try opening PulseBridge once, then go to **System Settings → Privacy & Security** and click **Open Anyway**.)*
-4. Launch **PulseBridge** and follow the built-in 3-step Setup Guide. Allow **Local Network** access when prompted (for Wi-Fi sync and Wireless ADB), and enable **Accessibility** if you plan to use the Remote Trackpad & Keyboard.
+4. Launch **PulseBridge** and follow the built-in 3-step Setup Guide. Allow **Local Network** access when prompted (for Wi-Fi sync and Wireless ADB). Accessibility is optional and is only requested on demand if you use the Remote Trackpad & Keyboard.
 
 ### Android (`PulseBridge Companion`)
 1. Download and install **`PulseBridge-Companion-0.1.0-beta.apk`** on your phone (enable *Install unknown apps* if prompted).
