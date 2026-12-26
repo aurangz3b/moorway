@@ -1,0 +1,52 @@
+name: Feature Request
+description: Suggest a new feature or improvement for PulseBridge.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to make **PulseBridge** better? Share it below!
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Target App
+      options:
+        - macOS App
+        - Android Companion
+        - Both macOS & Android
+    validations:
+      required: true
+
+  - type: input
+    id: pulsebridge_version
+    attributes:
+      label: Current PulseBridge Version (Optional)
+      placeholder: "e.g. v0.1.0-beta"
+    validations:
+      required: false
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow
+      description: What are you trying to accomplish that is currently hard or missing?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you would like this feature to work.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context or Mockups (Optional)
+      description: Add any screenshots, references, or notes.
+    validations:
+      required: false

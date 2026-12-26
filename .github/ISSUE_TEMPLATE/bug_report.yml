@@ -1,0 +1,96 @@
+name: Bug Report
+description: Report a bug, crash, or connection issue in PulseBridge.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing **PulseBridge**! Please fill out the details below so the issue can be reproduced quickly.
+
+  - type: input
+    id: pulsebridge_version
+    attributes:
+      label: PulseBridge Version
+      description: Which version of the macOS app and/or Android Companion are you running?
+      placeholder: "e.g. v0.1.0-beta"
+    validations:
+      required: true
+
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS Version & Mac Model
+      description: Apple Silicon Macs running macOS 14+ are supported.
+      placeholder: "e.g. macOS 15.2 — MacBook Air (M2)"
+    validations:
+      required: true
+
+  - type: input
+    id: android_device
+    attributes:
+      label: Android Phone Model & OS Version
+      placeholder: "e.g. OnePlus Nord CE 3 Lite — Android 15"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: connection_type
+    attributes:
+      label: Connection Type
+      options:
+        - USB Cable
+        - Wi-Fi ADB (Switch from USB / Port 5555)
+        - Android 11+ Wireless Debugging (Pairing)
+        - Wi-Fi Companion Only
+        - Not Connected / First-Run Setup
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feature_area
+    attributes:
+      label: Affected Area
+      options:
+        - Dual-Pane File Browser
+        - Screen Mirroring / Audio (scrcpy)
+        - Wireless ADB
+        - Companion Pairing / Connection
+        - Clipboard Sync
+        - Notifications & Inline Reply
+        - Remote Trackpad & Keyboard
+        - USB Internet Tethering
+        - App Manager / APK Installer
+        - Custom Commands / Share Sheet
+        - Onboarding / Setup Guide
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe the issue and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open PulseBridge and connect via...
+        2. Click...
+        3. See error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Output, Logs, or Screenshots
+      description: Paste any error banner text or drag screenshots here. Please remove any private data first.
+      render: text
+    validations:
+      required: false

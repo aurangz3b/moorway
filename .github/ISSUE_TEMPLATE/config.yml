@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Download Latest Release & Install Guide
+    url: https://github.com/aurangz3b/pulsebridge-releases/releases/latest
+    about: Check if you are running the latest beta and review the macOS Gatekeeper setup note.
