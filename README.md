@@ -7,7 +7,7 @@ A fast, native **macOS (Apple Silicon)** & **Android** continuity suite — tran
 </p>
 
 <p align="center">
-  <img src="assets/Screenshot%202026-12-27%20at%2011.13.29.png" alt="PulseBridge on macOS" width="100%" />
+  <img src="assets/Screenshot%202026-12-27%20at%2011.26.16.png" alt="PulseBridge Dual-Pane File Browser on macOS" width="100%" />
 </p>
 
 ---
