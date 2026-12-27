@@ -6,13 +6,15 @@ A fast, native **macOS (Apple Silicon)** & **Android** continuity suite — tran
   <a href="https://github.com/aurangz3b/pulsebridge-releases/releases/latest"><strong>👉 Download Latest Release (<code>v0.2.0</code>)</strong></a>
 </p>
 
+## Screenshots
+
 <p align="center">
   <img src="assets/Screenshot%202026-12-27%20at%2011.26.16.png" alt="PulseBridge Dual-Pane File Browser on macOS" width="100%" />
 </p>
 
 ---
 
-## Screenshots
+
 
 ### macOS App & Menu Bar
 <table>
