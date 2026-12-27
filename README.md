@@ -6,39 +6,55 @@ A fast, native **macOS (Apple Silicon)** & **Android** continuity suite — tran
   <a href="https://github.com/aurangz3b/pulsebridge-releases/releases/latest"><strong>👉 Download Latest Release (<code>v0.2.0</code>)</strong></a>
 </p>
 
-## Screenshots
-
 <p align="center">
-  <img src="assets/file-browser-transfer.png" alt="PulseBridge Dual-Pane File Browser" width="100%" />
+  <img src="assets/Screenshot%202026-12-27%20at%2011.13.29.png" alt="PulseBridge on macOS" width="100%" />
 </p>
 
 ---
 
+## Screenshots
+
+### macOS App & Menu Bar
 <table>
   <tr>
-    <td align="center" width="55%">
-      <img src="assets/screen-mirror-desktop.png" alt="Floating Screen Mirror on macOS" width="100%" /><br/>
-      <sub><strong>Floating Screen Mirror</strong></sub>
+    <td align="center" width="50%">
+      <img src="assets/Screenshot%202026-12-27%20at%2011.17.08.png" alt="PulseBridge macOS view 1" width="100%" />
     </td>
-    <td align="center" width="45%">
-      <img src="assets/scrcpy-controls.png" alt="Mirroring & Mac Speaker Audio Controls" width="320" /><br/>
-      <sub><strong>Mirroring &amp; Mac Speaker Audio Controls</strong></sub>
+    <td align="center" width="50%">
+      <img src="assets/Screenshot%202026-12-27%20at%2011.17.15.png" alt="PulseBridge macOS view 2" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/Screenshot%202026-12-27%20at%2011.17.20.png" alt="PulseBridge macOS view 3" width="100%" />
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/Screenshot%202026-12-27%20at%2011.17.25.png" alt="PulseBridge macOS view 4" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/Screenshot%202026-12-27%20at%2011.17.31.png" alt="PulseBridge macOS view 5" width="100%" />
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/Screenshot%202026-12-27%20at%2011.17.37.png" alt="PulseBridge macOS view 6" width="100%" />
     </td>
   </tr>
 </table>
 
+<p align="center">
+  <img src="assets/Screenshot%202026-12-27%20at%2011.18.04.png" alt="PulseBridge macOS view 7" width="85%" />
+</p>
+
+### Android Companion
 <table>
   <tr>
-    <td align="center" width="38%">
-      <img src="assets/wireless-adb.png" alt="1-Click Wireless Handoff Popover" width="290" /><br/>
-      <sub><strong>1-Click Wireless Handoff</strong></sub>
-    </td>
-    <td align="center" width="31%">
-      <img src="assets/android-companion-1.png" alt="PulseBridge Companion Remote Trackpad" width="240" /><br/>
+    <td align="center" width="50%">
+      <img src="assets/android-companion-1.png" alt="PulseBridge Companion Remote Trackpad" width="260" /><br/>
       <sub><strong>Remote Trackpad &amp; Keyboard</strong></sub>
     </td>
-    <td align="center" width="31%">
-      <img src="assets/android-companion-2.png" alt="PulseBridge Companion Mac Actions" width="240" /><br/>
+    <td align="center" width="50%">
+      <img src="assets/android-companion-2.png" alt="PulseBridge Companion Mac Actions" width="260" /><br/>
       <sub><strong>Mac Actions &amp; Clipboard History</strong></sub>
     </td>
   </tr>
