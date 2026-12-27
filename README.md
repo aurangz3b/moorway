@@ -73,3 +73,4 @@ A fast, native **macOS (Apple Silicon)** & **Android** continuity suite — tran
 3. **First-launch Gatekeeper note:** Public beta builds are locally signed (not yet Apple-notarized), so macOS Sequoia and Tahoe block the first launch. Double-click `PulseBridge.app`, click **Done**, then go to **System Settings → Privacy & Security → Security → Open Anyway** — or clear the quarantine flag once in Terminal:
    ```bash
    xattr -dr com.apple.quarantine "/Applications/PulseBridge.app"
+4. Launch PulseBridge and follow the built-in Setup Guide. Allow Local Network access when prompted (for Wi-Fi sync). Accessibility is optional and is only needed for the Remote Trackpad & Keyboard.
