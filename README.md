@@ -73,4 +73,27 @@ A fast, native **macOS (Apple Silicon)** & **Android** continuity suite — tran
 3. **First-launch Gatekeeper note:** Public beta builds are locally signed (not yet Apple-notarized), so macOS Sequoia and Tahoe block the first launch. Double-click `PulseBridge.app`, click **Done**, then go to **System Settings → Privacy & Security → Security → Open Anyway** — or clear the quarantine flag once in Terminal:
    ```bash
    xattr -dr com.apple.quarantine "/Applications/PulseBridge.app"
-4. Launch PulseBridge and follow the built-in Setup Guide. Allow Local Network access when prompted (for Wi-Fi sync). Accessibility is optional and is only needed for the Remote Trackpad & Keyboard.
+   ```
+4. Launch **PulseBridge** and follow the built-in Setup Guide. Allow **Local Network** access when prompted (for Wi-Fi sync). Accessibility is optional and is only needed for the Remote Trackpad & Keyboard.
+
+### Android (`PulseBridge Companion`)
+1. Enable **Developer Options → USB Debugging** on your phone, plug in via USB, and tap **Allow** (*Always allow from this computer*).
+2. Download and install **`PulseBridge-Companion-v0.2.0.apk`** on your phone (enable *Install unknown apps* if prompted).
+3. Open **PulseBridge Companion**, click **Pair phone** on your Mac, and scan the QR code or enter the 6-digit Pairing PIN.
+4. Optionally enable **Notification Access** for live macOS notifications, inline replies, and OTP auto-copy. *(On Android 13+, sideloaded APKs may require **App Info → ⋮ → Allow restricted settings** first.)*
+
+---
+
+## USB Proxy (beta) — Use Your Phone's Internet Over USB
+
+1. Connect your phone via USB and keep Android's built-in **USB Tethering OFF**.
+2. Click **USB Proxy** in the PulseBridge menu bar popover and wait for the green **USB Proxy live** status.
+3. Click **How to connect** in the popover to copy the proxy settings (`SOCKS5`, host `127.0.0.1`, port `10808`, **Proxy DNS ON**) or one-click launch snippets for Firefox, Chrome/Arc, or Terminal (`ALL_PROXY`).
+
+> **Scope note:** USB Proxy routes apps configured to use the SOCKS5 proxy; it is not a system-wide VPN/interface, so Safari, the App Store, and other system-only apps stay offline when Mac Wi-Fi is off.
+
+---
+
+## Feedback & Bug Reports
+
+Found a bug or have a feature request? Open an issue in the [Issues](https://github.com/aurangz3b/pulsebridge-releases/issues) tab with your macOS version, Android phone model, and whether you were connected over USB or Wi-Fi.
