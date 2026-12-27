@@ -19,8 +19,6 @@ A fast, native **macOS (Apple Silicon)** & **Android** continuity suite — tran
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <img src="assets/Screenshot%202026-12-27%20at%2011.17.08.png" alt="PulseBridge macOS view 1" width="100%" />
     </td>
     <td align="center" width="50%">
       <img src="assets/Screenshot%202026-12-27%20at%2011.17.15.png" alt="PulseBridge macOS view 2" width="100%" />
