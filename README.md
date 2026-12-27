@@ -7,7 +7,7 @@ A fast, native **macOS (Apple Silicon)** & **Android** continuity suite — tran
 </p>
 
 ## Screenshots
-
+### macOS App & Menu Bar
 <p align="center">
   <img src="assets/Screenshot%202026-12-27%20at%2011.26.16.png" alt="PulseBridge Dual-Pane File Browser on macOS" width="100%" />
 </p>
@@ -16,7 +16,7 @@ A fast, native **macOS (Apple Silicon)** & **Android** continuity suite — tran
 
 
 
-### macOS App & Menu Bar
+
 <table>
   <tr>
     <td align="center" width="50%">
