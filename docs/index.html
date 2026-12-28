@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./demo.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,6 +47,8 @@
     </section>
 
     <div class="container">
+      <!-- Interactive demo (desktop ≥ 900px, needs JS). The screenshot below is the fallback. -->
+      <div class="demo" id="moorway-demo"></div>
       <figure class="shot shot-hero">
         <img src="./screenshots/mac-main-window.webp" width="1600" height="1009" fetchpriority="high" decoding="async"
              alt="Moorway's Mac window: the phone on the left, tied to its Wi-Fi peg, with Play phone sound on Phone, Mac or Both, media keys and volume, and Screenshot, Record, Float and Ring buttons. On the right, the Files tab shows New on your phone and a Folders table with item counts, sizes and change dates.">
@@ -218,5 +221,6 @@
       </nav>
     </div>
   </footer>
+  <script src="./demo.js" defer></script>
 </body>
 </html>
