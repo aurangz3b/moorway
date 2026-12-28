@@ -23,6 +23,7 @@
     <div class="container">
       <a class="wordmark" href="./"><img src="./icon-192.png" alt="" width="28" height="28"><span>Moorway</span></a>
       <nav class="site-nav" aria-label="Primary">
+        <a class="nav-demo" href="./#demo">Live Demo</a>
         <a href="./#features">Features</a>
         <a href="./#screens">Screenshots</a>
         <a href="./#pricing">Pricing</a>
@@ -33,27 +34,27 @@
 
   <main id="main">
     <section class="hero">
-      <div class="container">
+      <div class="container hero-inner">
         <span class="eyebrow">macOS + Android continuity</span>
         <h1>Your Android phone, right at home on your Mac</h1>
-        <p class="lede">Moorway is a native Mac utility that moves files, mirrors your screen, carries your phone's audio and backs up your photos — over USB or your own Wi-Fi, with no cloud account in between.</p>
+        <p class="lede">A native Mac app that moves files, mirrors your screen, carries your phone's sound and backs up your photos — over USB or your own Wi-Fi, with no cloud in between.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://github.com/aurangz3b/moorway/releases/latest">Download 14-Day Free Trial</a>
           <a class="btn btn-secondary" href="#pricing">Early Launch Price — <span class="mono">$7.99</span> one-time</a>
         </div>
-        <p class="hero-note">Every feature unlocked during the 14-day trial. No card required.</p>
-        <p class="download-note">First launch: while Moorway is self-signed, macOS shows a one-time Gatekeeper prompt. Choose <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, and it opens normally from then on.</p>
+        <p class="hero-note">Every feature unlocked for 14 days, no card required · <a href="#first-launch">Self-signed first-launch note ↓</a></p>
       </div>
     </section>
 
     <div class="container">
       <!-- Interactive demo (desktop ≥ 900px, needs JS). The screenshot below is the fallback. -->
-      <div class="demo" id="moorway-demo"></div>
+      <div class="demo" id="demo"></div>
       <figure class="shot shot-hero">
         <img src="./screenshots/mac-main-window.webp" width="1600" height="1009" fetchpriority="high" decoding="async"
              alt="Moorway's Mac window: the phone on the left, tied to its Wi-Fi peg, with Play phone sound on Phone, Mac or Both, media keys and volume, and Screenshot, Record, Float and Ring buttons. On the right, the Files tab shows New on your phone and a Folders table with item counts, sizes and change dates.">
         <figcaption>The Mac window: your phone in its berth, with new files and folders one click away.</figcaption>
       </figure>
+      <p class="download-note first-launch" id="first-launch">First launch: while Moorway is self-signed, macOS shows a one-time Gatekeeper prompt. Choose <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, and it opens normally from then on.</p>
     </div>
 
     <div class="container">

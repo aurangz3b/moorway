@@ -1,6 +1,6 @@
 /* Moorway interactive demo:one state object drives every surface. Vanilla JS,no build step. */
 (function(){
-var root=document.getElementById('moorway-demo');
+var root=document.getElementById('demo');
 if(!root||!window.matchMedia) return;
 var RM=matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.classList.add('demo-ready');
@@ -8,7 +8,7 @@ var S={
 link:'wifi',slack:1,mirror:false,float:false,app:null,mx:960,my:64,
 route:'mac',vol:46,playing:true,tab:'files',browse:false,pick:1,copy:-1,
 backup:-1,backed:1272,otp:true,clips:[['Mac','Meeting at 4, room 2B'],['Phone','moorway.pages.dev']],
-menu:false,linkMenu:false,droid:false,ring:false,macRing:false,rec:-1,flash:false,
+menu:false,menuSeen:false,linkMenu:false,droid:false,ring:false,macRing:false,rec:-1,flash:false,
 toast:{t:'Screenshot copied',s:'Also saved in Downloads',a:'Show'},banner:null
 };
 var NAME='OnePlus Nord';
@@ -182,16 +182,16 @@ return '<div class="dm-droid'+(S.droid?'':' off')+'" aria-hidden="'+!S.droid+'">
 function stage(){
 var b=S.banner;
 return '<div class="dm-wall">'+harbour('0 0 1600 1000')+'</div>' +
-'<div class="dm-bar"><b>Moorway</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="sp"></span><button class="dm-mbtn" data-act="menu" aria-expanded="'+S.menu+'" aria-label="Moorway menu, '+linkName()+'">'+mark(17)+'</button><span data-clock-bar>'+new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+clock()+'</span></div>' +
+'<div class="dm-bar"><b>Moorway</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="sp"></span><button class="dm-mbtn'+(S.menuSeen?'':' invite')+'" data-act="menu" aria-expanded="'+S.menu+'" aria-label="Moorway menu, '+linkName()+'">'+mark(17)+'</button><span data-clock-bar>'+new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+clock()+'</span></div>' +
 mainWin()+mirrorWin()+popover()+droid() +
 (b?'<div class="dm-banner" role="status">'+mark(22)+'<div><b>'+esc(b[0])+'</b><small>'+esc(b[1])+'</small></div></div>':'') +
 (S.macRing?'<div class="dm-macring"></div>':'') +
 '<div class="dm-hint"><button data-act="mirror">Click the phone to mirror</button><i></i><button data-act="linktoggle">Switch Cable / Wi-Fi</button><i></i><button data-act="routecycle">Route audio</button><i></i><button data-act="menu">Open menu bar</button></div>' +
 '<button class="dm-pill dm-droidbtn" data-act="droid" aria-pressed="'+S.droid+'">'+(S.droid?'Hide':'Show')+' Android Companion</button>';
 }
-var frame,st;
+var frame,st,kb=false;
 function render(){
-var a=document.activeElement,act=a&&st.contains(a)&&a.dataset.act;
+var a=document.activeElement,act=kb&&a&&st.contains(a)&&a.dataset.act;
 var zone=act&&a.closest('.dm-pop,.dm-droid,.dm-mirror,.dm-berth,.dm-sheet,.dm-bar,.dm-hint');
 var zc=zone?'.'+[].filter.call(zone.classList,function(c){return /^dm-(pop|droid|mirror|berth|sheet|bar|hint)$/.test(c);})[0]+' ':'';
 st.innerHTML=stage();
@@ -208,7 +208,7 @@ var timers={};
 function every(name,ms,fn){clearInterval(timers[name]);timers[name]=setInterval(fn,ms);}
 function stop(name){clearInterval(timers[name]);}
 var A={
-menu:function(){S.menu=!S.menu;S.linkMenu=false;},
+menu:function(){S.menu=!S.menu;S.menuSeen=true;S.linkMenu=false;},
 linkmenu:function(){S.linkMenu=!S.linkMenu;},
 link:function(v){S.linkMenu=false;if(S.link!==v){S.link=v;render();tweenSlack(v==='cable'?0:1);return false;}},
 linktoggle:function(){return A.link(S.link==='cable'?'wifi':'cable');},
@@ -271,6 +271,7 @@ st.querySelectorAll('[data-vol]').forEach(function(n){if(n!==e.target) n.value=S
 }
 var drag=null;
 function onDown(e){
+kb=false;
 var h=e.target.closest('[data-drag]');
 if(!h||e.target.closest('button')) return;
 var win=h.closest('[data-mirror]'),sc=scale();
@@ -284,10 +285,10 @@ S.my=Math.max(28,Math.min(740,drag.my+(e.clientY-drag.y)/drag.sc));
 drag.win.style.left=S.mx+'px';drag.win.style.top=S.my+'px';
 }
 function onUp(){drag=null;}
-function onKey(e){if(e.key==='Escape'&&(S.menu||S.linkMenu)){S.menu=false;S.linkMenu=false;render();}}
+function onKey(e){kb=true;if(e.key==='Escape'&&(S.menu||S.linkMenu)){S.menu=false;S.linkMenu=false;render();}}
 function scale(){return frame.clientWidth/1280;}
 function fit(){st.style.transform='scale('+scale()+')';}
-root.innerHTML='<div class="demo-head"><h2>Try Moorway live in your browser</h2><p>A clickable demo. Nothing here touches your devices.</p></div><div class="dm-frame"><div class="dm-stage" role="application" aria-label="Interactive Moorway desktop demo"></div></div>';
+root.innerHTML='<div class="demo-head"><h2>Try Moorway live in your browser <span class="demo-live"><i></i>Interactive</span></h2><p>A clickable demo. Nothing here touches your devices.</p></div><div class="dm-frame"><div class="dm-stage" role="application" aria-label="Interactive Moorway desktop demo"></div></div>';
 frame=root.querySelector('.dm-frame');st=root.querySelector('.dm-stage');
 render();fit();
 (window.ResizeObserver?new ResizeObserver(fit).observe(frame):addEventListener('resize',fit));
