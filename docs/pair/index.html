@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Connect to your Mac · Moorway</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: linear-gradient(#124753, #0b3039); color: #f0f7f5;
+         font: 17px/1.45 -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; padding: 28px; }
+  main { max-width: 420px; width: 100%; text-align: center; }
+  img.icon { width: 72px; height: 72px; border-radius: 18px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 18px 0 10px; font-weight: 650; }
+  p { color: rgba(240,247,245,.75); margin: 0 0 14px; }
+  .btn { display: block; width: 100%; padding: 15px 20px; margin: 14px 0 0; border-radius: 999px; border: 0;
+         background: #fff3e3; color: #0e3b46; font: inherit; font-weight: 650; text-decoration: none; }
+  .btn.secondary { background: rgba(240,247,245,.12); color: #f0f7f5; }
+  .pin { font: 600 30px/1.2 ui-monospace, "JetBrains Mono", Menlo, monospace; letter-spacing: .08em; margin: 6px 0 14px; color: #fff; }
+  [hidden] { display: none !important; }
+  small { display: block; margin-top: 22px; color: rgba(240,247,245,.5); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../icon-192.png" alt="">
+
+  <!-- Android phone with a pairing code: open Moorway -->
+  <section id="open" hidden>
+    <h1>Connect to <span id="mac">your Mac</span></h1>
+    <p>Opening Moorway on your phone…</p>
+    <a class="btn" id="openBtn" href="#">Open Moorway</a>
+    <a class="btn secondary" id="getBtn1" href="#">I don't have Moorway yet</a>
+  </section>
+
+  <!-- Moorway not installed: get it, then connect -->
+  <section id="get" hidden>
+    <h1>Get Moorway for Android</h1>
+    <p>Install it, open it, then scan the code on your Mac again.</p>
+    <a class="btn" id="downloadBtn" href="https://github.com/aurangz3b/moorway/releases/latest">Download Moorway (APK)</a>
+    <div id="pinBox" hidden>
+      <p style="margin-top:22px">Or type this code in Moorway:</p>
+      <div class="pin" id="pin"></div>
+    </div>
+  </section>
+
+  <!-- Not an Android phone -->
+  <section id="other" hidden>
+    <h1>Scan this with your Android phone</h1>
+    <p>Moorway connects an Android phone to your Mac. Open the camera on the Android phone and point it at the code on your Mac.</p>
+    <a class="btn secondary" href="../">About Moorway</a>
+  </section>
+
+  <small>The connection code stays on your phone. It isn't sent to this website.</small>
+</main>
+<script>
+(function () {
+  // Everything after "#" stays in the browser: it's never sent to the server.
+  var raw = location.hash.replace(/^#/, "");
+  var params = new URLSearchParams(raw);
+  var pin = params.get("pin") || "";
+  var valid = params.get("v") === "1" && /^\d{6}$/.test(pin) && !!params.get("k") && !!params.get("h");
+  var android = /Android/i.test(navigator.userAgent);
+  var getPage = location.origin + location.pathname + "#get" + (/^\d{6}$/.test(pin) ? "&pin=" + pin : "");
+
+  function show(id) {
+    ["open", "get", "other"].forEach(function (s) { document.getElementById(s).hidden = s !== id; });
+  }
+  function showGet() {
+    show("get");
+    if (/^\d{6}$/.test(pin)) {
+      document.getElementById("pin").textContent = pin.slice(0, 3) + " " + pin.slice(3);
+      document.getElementById("pinBox").hidden = false;
+    }
+  }
+
+  if (raw.indexOf("get") === 0) { showGet(); return; }
+  if (!android) { show("other"); return; }
+  if (!valid) { showGet(); return; }
+
+  var name = params.get("n");
+  if (name) document.getElementById("mac").textContent = name;
+  var intent = "intent://pair?" + raw + "#Intent;scheme=moorway;package=com.moorway.companion;" +
+               "S.browser_fallback_url=" + encodeURIComponent(getPage) + ";end";
+  var openBtn = document.getElementById("openBtn");
+  openBtn.href = intent;
+  document.getElementById("getBtn1").href = getPage;
+  document.getElementById("getBtn1").addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", getPage); showGet(); });
+  show("open");
+  // Try to open the app straight away; the button is there if the browser wants a tap first.
+  setTimeout(function () { location.href = intent; }, 150);
+})();
+</script>
+</body>
+</html>
