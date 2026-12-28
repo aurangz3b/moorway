@@ -109,6 +109,17 @@ code { background: rgba(230, 232, 236, 0.06); border: 1px solid var(--border); b
 .section-head p { margin-top: 10px; color: var(--text-muted); font-size: 17px; }
 
 /* Cards */
+/* Screenshots */
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border-strong); background: #0D3640; box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45); }
+.shot figcaption { margin-top: 14px; font-size: 14px; color: var(--text-muted); }
+.shot figcaption strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+.shot-hero { margin: 8px 0 56px; }
+.shot-hero figcaption { text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: end; }
+/* Tall phone-shaped shots: cap the height so they sit level with the menu bar panel. */
+.shots .shot img { width: auto; max-width: 100%; max-height: 560px; margin: 0 auto; }
+
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .feature { padding: 24px; }
@@ -171,10 +182,16 @@ code { background: rgba(230, 232, 236, 0.06); border: 1px solid var(--border); b
 .operator { margin-top: 8px; font-family: var(--font-mono); font-size: 12.5px; }
 
 @media (max-width: 880px) {
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots .shot:first-child { grid-column: 1 / -1; }
+  .shots .shot:first-child img { max-height: 520px; }
   .features { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 600px) {
+  .shots { grid-template-columns: 1fr; gap: 36px; }
+  .shots .shot img { max-height: 520px; }
+  .shot-hero { margin-bottom: 40px; }
   .container { padding: 0 18px; }
   .site-nav a { padding: 7px 8px; font-size: 14px; }
   .hero { padding: 64px 0 40px; }
