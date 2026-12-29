@@ -35,14 +35,16 @@
   <main id="main">
     <section class="hero">
       <div class="container hero-inner">
-        <span class="eyebrow">macOS + Android continuity</span>
         <h1>Your Android phone, right at home on your Mac</h1>
-        <p class="lede">A native Mac app that moves files, mirrors your screen, carries your phone's sound and backs up your photos — over USB or your own Wi-Fi, with no cloud in between.</p>
+        <p class="lede">Files, screen mirroring, your phone's sound and photo backup, over USB or your own Wi-Fi, with no cloud in between.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/aurangz3b/moorway/releases/latest">Download 14-Day Free Trial</a>
+          <div class="dl-group">
+            <a class="btn btn-primary" href="https://github.com/aurangz3b/moorway/releases/latest">Download for Mac — 14-day free trial</a>
+            <span class="chip-req"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/><path d="M6 1.5v2M10 1.5v2M6 12.5v2M10 12.5v2M1.5 6h2M1.5 10h2M12.5 6h2M12.5 10h2"/></svg><span>Requires Apple Silicon · <span class="mono">arm64</span>, M1 or later · macOS 14+</span></span>
+          </div>
           <a class="btn btn-secondary" href="#pricing">Early Launch Price — <span class="mono">$7.99</span> one-time</a>
         </div>
-        <p class="hero-note">Every feature unlocked for 14 days, no card required · <a href="#first-launch">Self-signed first-launch note ↓</a></p>
+        <p class="hero-note">On your phone, install the matching <strong>Moorway Companion APK</strong> from the <a href="https://github.com/aurangz3b/moorway/releases/latest">same latest release</a> for the new QR or 6-digit pairing. · <a href="#first-launch">First-launch note ↓</a></p>
       </div>
     </section>
 
@@ -50,9 +52,9 @@
       <!-- Interactive demo (desktop ≥ 900px, needs JS). The screenshot below is the fallback. -->
       <div class="demo" id="demo"></div>
       <figure class="shot shot-hero">
-        <img src="./screenshots/mac-main-window.webp" width="1600" height="1009" fetchpriority="high" decoding="async"
-             alt="Moorway's Mac window: the phone on the left, tied to its Wi-Fi peg, with Play phone sound on Phone, Mac or Both, media keys and volume, and Screenshot, Record, Float and Ring buttons. On the right, the Files tab shows New on your phone and a Folders table with item counts, sizes and change dates.">
-        <figcaption>The Mac window: your phone in its berth, with new files and folders one click away.</figcaption>
+        <img src="./screenshots/mac-main-window.webp" width="1600" height="1050" fetchpriority="high" decoding="async"
+             alt="Moorway's Mac window: the phone on the left, tied to its Wi-Fi peg, with a Mirror phone button, Play phone sound on Phone, Mac or Both, media keys and volume, and To phone (File, Clipboard, Ring) and From phone (Screenshot, Record, Photo, Scan) buttons. On the right, the Connection tab shows Automatic, Cable and Wi-Fi, and the paired OnePlus Nord CE 3 Lite 5G with an AES-256-GCM badge, Forget and Disconnect.">
+        <figcaption>The Mac window: your phone in its berth, and the Connection tab with every paired phone.</figcaption>
       </figure>
       <p class="download-note first-launch" id="first-launch">First launch: while Moorway is self-signed, macOS shows a one-time Gatekeeper prompt. Choose <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, and it opens normally from then on.</p>
     </div>
@@ -61,11 +63,11 @@
       <div class="requirements" aria-label="System requirements">
         <div class="requirement">
           <span class="label">Mac</span>
-          <span class="value">macOS 14 Sonoma or later · Apple Silicon</span>
+          <span class="value">macOS 14 Sonoma or later · Apple Silicon (<span class="mono">arm64</span>, M1 or later). Intel Macs aren't supported.</span>
         </div>
         <div class="requirement">
           <span class="label">Phone</span>
-          <span class="value">Android 8.0 or later + Moorway Companion app</span>
+          <span class="value">Android 8.0 or later + the Moorway Companion APK from the same release</span>
         </div>
         <div class="requirement">
           <span class="label">Connection</span>
@@ -78,38 +80,38 @@
       <div class="container">
         <div class="section-head">
           <h2>Everything your phone and Mac should do together</h2>
-          <p>Six tools in one quiet menu-bar app, built natively for macOS.</p>
+          <p>One quiet menu-bar app, built natively for macOS.</p>
         </div>
         <div class="features">
           <article class="card feature">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>
-            <h3>Fast USB &amp; Wi-Fi File Transfers</h3>
-            <p>Browse your phone and Mac side by side, drag files either way, and watch live speed and progress for every transfer.</p>
+            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7M4 12h10M4 17h6"/><path d="M15 15l3 3 4-5"/></svg></div>
+            <h3>Connection tab: pair in seconds</h3>
+            <p>Pair with a QR code or a 6-digit code. Pick Automatic, Cable or Wi-Fi, see every paired phone with its live status, and <strong>Forget</strong> any one of them.</p>
           </article>
           <article class="card feature">
             <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
-            <h3>Low-Latency Screen Mirroring</h3>
-            <p>See and control your phone in a Mac window with your keyboard and trackpad, or keep it in a compact always-on-top corner.</p>
+            <h3>Mirroring with a real toolbar</h3>
+            <p>Float, Screenshot, Record, Screen off and a ⋯ menu for quality, always on top and arrow keys for Reels. A compatibility video encoder steps in by itself on custom ROMs whose own encoder fails.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>
+            <h3>Files and Finder, both ways</h3>
+            <p>Files opens straight on the phone's folders. In Finder, right-click any file and choose <em>Send to Phone with Moorway</em>; if the phone is away, it waits in a queue and goes when it's back.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+            <h3>Home: everything new, at a glance</h3>
+            <p>The newest files from your phone, things to try, copied text from either side, login codes copied straight to your clipboard, and your phone's notifications.</p>
           </article>
           <article class="card feature">
             <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div>
-            <h3>Mac Audio Bridging &amp; Controls</h3>
-            <p>Play your phone's audio through your Mac's speakers or headphones, and control media and volume from the menu bar.</p>
-          </article>
-          <article class="card feature">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></div>
-            <h3>Automatic Photo Backup</h3>
-            <p>Copy new camera photos and videos to a folder on your Mac, organized by year and month, skipping anything already backed up.</p>
-          </article>
-          <article class="card feature">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></div>
-            <h3>Instant Share Sheet &amp; Phone Capture</h3>
-            <p>Send files, links and text to your Mac from any Android share sheet, or use your phone's camera to snap a photo or scan a document straight into the Mac.</p>
+            <h3>Sound, photo backup and capture</h3>
+            <p>Play your phone's sound on the Phone, the Mac or Both. Back up new camera photos by year and month, or snap a photo or scan a document straight into the Mac.</p>
           </article>
           <article class="card feature">
             <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-            <h3>Private Local Pairing</h3>
-            <p>Pair with a QR code or PIN. Traffic is encrypted with AES-256-GCM over USB or your local Wi-Fi — no cloud middleman.</p>
+            <h3>Private, local, honest about encryption</h3>
+            <p>The Companion bridge (controls, copied text, alerts, files sent from the phone) is end-to-end encrypted with AES-256-GCM. Wi-Fi debugging for files and mirroring uses ADB port 5555, which isn't encrypted, so use it on networks you trust.</p>
           </article>
         </div>
       </div>
@@ -171,6 +173,7 @@
             <a class="btn btn-primary" href="https://github.com/aurangz3b/moorway/releases/latest">Download 14-Day Free Trial</a>
             <a class="btn btn-secondary" href="./refunds/">Refund Policy</a>
           </div>
+          <p class="download-note"><strong>Apple Silicon only</strong> (<span class="mono">arm64</span>, M1 or later). Install the matching Moorway Companion APK on your phone from the same latest release.</p>
           <p class="download-note">First launch: while Moorway is self-signed, macOS shows a one-time Gatekeeper prompt. Choose <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, and it opens normally from then on.</p>
           <p class="fine-print">Price shown in US dollars, plus applicable local taxes calculated at checkout. Payments, invoicing and tax handling are processed by Dodo Payments, our Merchant of Record. Purchase from inside the app under <code>Settings → License → Buy</code>.</p>
         </div>
@@ -183,6 +186,14 @@
           <h2>Questions &amp; support</h2>
         </div>
         <div class="faq">
+          <details class="card">
+            <summary>Does Moorway run on Intel Macs?</summary>
+            <div class="answer">No. Moorway is built for Apple Silicon (<code>arm64</code>, M1 or later) and needs macOS 14 Sonoma or later.</div>
+          </details>
+          <details class="card">
+            <summary>What do I install on my phone?</summary>
+            <div class="answer">The Moorway Companion APK from the <a href="https://github.com/aurangz3b/moorway/releases/latest">same latest release</a> as the Mac app. Matching versions keep the QR and 6-digit pairing working. Then open <strong>Connection → Add a phone</strong> on the Mac and scan the QR code or type the six digits.</div>
+          </details>
           <details class="card">
             <summary>How does the 14-day free trial work?</summary>
             <div class="answer">The trial starts the first time you open Moorway. Every feature is unlocked for 14 days, no card or account required. Settings shows how many days are left, and a gentle reminder appears in the last three days.</div>
