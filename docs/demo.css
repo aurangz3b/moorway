@@ -144,9 +144,9 @@ position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;co
 .dm-mirror .tb{height:28px;background:#124753;display:flex;align-items:center;gap:7px;padding:0 10px;cursor:grab;touch-action:none}.dm-mirror .tb:active{cursor:grabbing}
 .dm-mirror .tb button{width:11px;height:11px;border-radius:50%;background:#FF5F57;display:block}.dm-mirror .tb i{width:11px;height:11px;border-radius:50%;background:#FEBC2E;display:block}.dm-mirror .tb i+i{background:#28C840}.dm-mirror .tb span{flex:1;text-align:center;color:var(--ink2);font-size:12px;font-weight:600;padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dm-mtb{display:flex;gap:2px;padding:4px 4px 5px;background:#0F3E49;border-bottom:1px solid rgba(240,247,245,.08)}
-.dm-mtb button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:38px;border-radius:9px;font-size:9.5px;font-weight:500;color:var(--ink2);text-align:center!important}.dm-mtb button span{white-space:nowrap}
+.dm-mtb button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;height:28px;border-radius:8px;color:var(--ink2)}.dm-mtb .sep{flex:none;width:1px;margin:6px 3px;background:rgba(240,247,245,.2)}
 .dm-mtb button:hover{background:var(--hov);color:var(--ink)}.dm-mtb button.on{background:var(--coral);color:#082A31}.dm-mtb .dots{flex:.7;font-size:18px;font-weight:700;line-height:1}.dm-mtb .dots.open{background:var(--sel);color:var(--ink)}
-.dm-mirror.float{box-shadow:0 18px 40px rgba(2,16,20,.6),0 0 0 2px var(--coral)}.dm-mirror.float .dm-mtb button{height:28px}.dm-mirror.float .dm-mtb span{display:none}
+
 .dm-mmenu{min-width:250px}.dm-mmenu p{padding:4px 10px 2px;color:var(--ink2);font-size:11.5px;font-weight:600}
 .dm-mmenu button{padding:6px 10px;gap:8px}.dm-mmenu button[aria-checked=true]{background:none}.dm-mmenu button:hover{background:var(--hov)}
 .dm-mmenu .tick{width:14px;visibility:hidden}.dm-mmenu button[aria-checked=true] .tick{visibility:visible;color:var(--coral)}

@@ -7,7 +7,7 @@ document.documentElement.classList.add('demo-ready');
 var NAME='OnePlus Nord CE 3 Lite 5G';
 var PHONES=[{id:'nord',name:NAME},{id:'poco',name:'POCO M4 Pro',d:'Last seen yesterday over Wi-Fi'}];
 var S={
-mode:'auto',cable:false,slack:1,mirror:false,float:false,app:null,mx:968,my:52,
+mode:'auto',cable:false,slack:1,mirror:false,app:null,mx:968,my:52,
 route:'mac',vol:46,tab:'home',settings:null,folder:-1,pick:0,copy:-1,
 backup:-1,backed:1272,photo:-1,rec:-1,flash:false,screenOff:false,more:false,
 quality:'auto',onTop:true,recPreview:true,reels:false,
@@ -28,7 +28,7 @@ rec:'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 15a3 3 0 1 0 0-6 3 3 0 0
 photo:'M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
 scan:'M6.5 8.5V4h11v4.5M6.5 15.5V20h11v-4.5M3.5 12h17',
 backup:'M20 12V5H4v14h8M4 15.5l4.5-4.5 4 4M18 14.5v6M15.5 18l2.5 2.5 2.5-2.5',
-float:'M3.5 5.5h17v13h-17zM12.5 12h5v3.5h-5z',
+nback:'M15.5 6L8.5 12l7 6z',nhome:'M12 18.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z',nrec:'M6.5 6.5h11v11h-11z',
 scroff:'M8.5 3.5h7a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1zM4.5 4.5l15 15',
 gear:'M10.4 5.1L10.7 2.7L13.3 2.7L13.6 5.1L15.8 6L17.7 4.5L19.5 6.3L18 8.2L18.9 10.4L21.3 10.7L21.3 13.3L18.9 13.6L18 15.8L19.5 17.7L17.7 19.5L15.8 18L13.6 18.9L13.3 21.3L10.7 21.3L10.4 18.9L8.2 18L6.3 19.5L4.5 17.7L6 15.8L5.1 13.6L2.7 13.3L2.7 10.7L5.1 10.4L6 8.2L4.5 6.3L6.3 4.5L8.2 6ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
 search:'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20',
@@ -112,7 +112,7 @@ var pw=110,px=94,py=128,out='';
 out += '<div class="dm-bname"><b class="dm-disp">'+esc(NAME)+'</b><span>71%, charging</span></div><div class="dm-peg"><i></i></div>';
 out += rope([268,40],[px+pw/2,py-2]);
 out += '<button class="dm-pill dm-linkpill'+(link()?'':' wait')+'" data-act="linkmenu" aria-haspopup="menu" aria-expanded="'+S.linkMenu+'" aria-label="Connection: '+linkName()+'">'+linkName()+ic('down',12,2.4)+'</button>';
-if(S.mirror&&!S.float) out += '<button class="dm-dock" data-act="mirror" style="left:'+px+'px;top:'+py+'px;width:'+pw+'px;height:'+Math.round(pw*2.21875)+'px"><b class="dm-disp">On your desktop</b><small>Click to put it back</small></button>';
+if(S.mirror) out += '<button class="dm-dock" data-act="mirror" style="left:'+px+'px;top:'+py+'px;width:'+pw+'px;height:'+Math.round(pw*2.21875)+'px"><b class="dm-disp">On your desktop</b><small>Click to put it back</small></button>';
 else out += '<button class="dm-phonebtn'+(S.ring?' dm-shake':'')+'" data-act="mirror" aria-label="Mirror phone" style="left:'+px+'px;top:'+py+'px">'+phone(pw)+(S.flash?'<i class="dm-flash"></i>':'')+'</button>'+(S.ring?'<i class="dm-wave" style="left:'+(px-50)+'px;top:'+(py+20)+'px;width:210px;height:210px"></i>':'');
 out += '<button class="dm-big dm-disp dm-mirrorbtn" data-act="mirror">'+(S.mirror?'Put phone back':'Mirror phone')+'</button>';
 out += '<div class="dm-rows">'+row('To phone:',[['File','file','sendfile'],['Clipboard','clip','sendclip'],[S.ring?'Stop':'Ring','bell','ring',S.ring]]) +
@@ -191,7 +191,7 @@ function apps(){
 return '<h3 class="dm-disp">Apps</h3><p class="dm-sub">'+esc(NAME)+' · 8 apps. Click one to open it in the mirror.</p>'+APPS.map(function(a,i){
 return '<div class="dm-app"><button class="o" data-act="openapp" data-v="'+i+'"><i style="background:'+a[2]+'">'+a[0][0]+'</i><span class="t"><b>'+a[0]+'</b><small>'+a[1]+' · v'+(2+i)+'.'+i+'.0</small></span></button>' +
 '<button class="dm-more" data-act="appmenu" data-v="'+i+'" aria-label="More for '+a[0]+'" aria-haspopup="menu" aria-expanded="'+(S.appMenu===i)+'">⋯</button>' +
-(S.appMenu===i?'<div class="dm-menu dm-amenu" role="menu"><button role="menuitem" data-act="appfloat" data-v="'+i+'">'+ic('float',16)+'Float</button><button role="menuitem" data-act="appdo" data-v="save">'+ic('dl',16)+'Save a copy</button><button role="menuitem" data-act="appdo" data-v="un">'+ic('phone',16)+'Uninstall…</button><button role="menuitem" data-act="appdo" data-v="info">'+ic('doc',16)+'Details</button></div>':'')+'</div>';
+(S.appMenu===i?'<div class="dm-menu dm-amenu" role="menu"><button role="menuitem" data-act="appdo" data-v="save">'+ic('dl',16)+'Save a copy</button><button role="menuitem" data-act="appdo" data-v="un">'+ic('phone',16)+'Uninstall…</button><button role="menuitem" data-act="appdo" data-v="info">'+ic('doc',16)+'Details</button></div>':'')+'</div>';
 }).join('')+'<button class="dm-sys" data-act="sys" aria-expanded="'+S.sys+'">'+ic(S.sys?'down':'right',12,2.4)+'System ('+(20+SYS.length)+')</button>' +
 (S.sys?SYS.map(function(a){return '<div class="dm-app sys"><span class="o"><i>'+a[0][0]+'</i><span class="t"><b>'+a[0]+'</b><small>'+a[1]+'</small></span></span></div>';}).join(''):'');
 }
@@ -221,11 +221,11 @@ TABS.map(function(x){return '<button class="dm-tab dm-disp" role="tab" aria-sele
 }
 function mirrorWin(){
 if(!S.mirror) return '';
-var w=S.float?180:270,a=S.app!=null?APPS[S.app]:null;
+var w=270,a=S.app!=null?APPS[S.app]:null;
 var scr=a?'<div class="dm-appscr" style="background:linear-gradient('+a[2]+',#174B57 70%)"><i style="background:'+a[2]+'">'+a[0][0]+'</i><b class="dm-disp">'+a[0]+'</b><small>Opened from your Mac</small></div>':null;
-var T=[[S.float?'Put back':'Float','float','float',S.float],['Screenshot','shot','shot'],[S.rec>=0?recTime():'Record','rec','rec',S.rec>=0],['Screen off','scroff','scroff',S.screenOff]];
-return '<div class="dm-win dm-mirror'+(S.float?' float':'')+'" style="left:'+S.mx+'px;top:'+S.my+'px;width:'+w+'px" data-mirror><div class="tb" data-drag><button data-act="mirror" aria-label="Put phone back"></button><i></i><i></i><span>'+esc(S.float?'Floating':NAME)+'</span></div>' +
-'<div class="dm-mtb" role="toolbar" aria-label="Mirror toolbar">'+T.map(function(b){return '<button class="'+(b[3]?'on':'')+'" data-act="'+b[2]+'" title="'+b[0]+'" aria-pressed="'+!!b[3]+'">'+ic(b[1],16)+'<span>'+b[0]+'</span></button>';}).join('') +
+var T=[['Back','nback','navback'],['Home','nhome','navhome'],['Recent apps','nrec','navrec'],['Screenshot','shot','shot'],[S.rec>=0?recTime():'Record','rec','rec',S.rec>=0],['Screen off','scroff','scroff',S.screenOff],['Phone sound on '+cap(S.route),'spk','routecycle',S.route!=='phone']];
+return '<div class="dm-win dm-mirror" style="left:'+S.mx+'px;top:'+S.my+'px;width:'+w+'px" data-mirror><div class="tb" data-drag><button data-act="mirror" aria-label="Put phone back"></button><i></i><i></i><span>'+esc(NAME)+'</span></div>' +
+'<div class="dm-mtb" role="toolbar" aria-label="Mirror toolbar">'+T.map(function(b){return '<button class="'+(b[3]?'on':'')+'" data-act="'+b[2]+'" title="'+b[0]+'" aria-label="'+b[0]+'" aria-pressed="'+!!b[3]+'">'+ic(b[1],16)+'</button>'+(b[2]==='navrec'?'<i class="sep"></i>':'');}).join('') +
 '<button class="dots'+(S.more?' open':'')+'" data-act="more" title="More" aria-label="More" aria-haspopup="menu" aria-expanded="'+S.more+'">⋯</button></div>' +
 '<div class="scrw">'+phone(w,scr)+'</div></div>'+moreMenu(w);
 }
@@ -233,7 +233,7 @@ function moreMenu(w){
 if(!S.more||!S.mirror) return '';
 var Q=[['auto','Automatic'],['sharper','Sharper'],['smoother','Smoother']];
 var X=[['onTop','Always on top',S.onTop],['border','Borderless window',S.adv.border],['recPreview','Preview while recording',S.recPreview],['reels','Arrow keys scroll Reels / Shorts',S.reels]];
-return '<div class="dm-menu dm-mmenu" role="menu" style="left:'+Math.min(1012,S.mx+w-258)+'px;top:'+(S.my+28+(S.float?36:46))+'px"><p>Quality</p>' +
+return '<div class="dm-menu dm-mmenu" role="menu" style="left:'+Math.min(1012,S.mx+w-258)+'px;top:'+(S.my+28+36)+'px"><p>Quality</p>' +
 Q.map(function(q){return '<button role="menuitemradio" aria-checked="'+(S.quality===q[0])+'" data-act="quality" data-v="'+q[0]+'"><span class="tick">'+ic('ok',13,2.4)+'</span>'+q[1]+'</button>';}).join('')+'<hr>' +
 X.map(function(x){return '<button role="menuitemcheckbox" aria-checked="'+x[2]+'" data-act="mopt" data-v="'+x[0]+'"><span class="tick">'+ic('ok',13,2.4)+'</span>'+x[1]+'</button>';}).join('')+'</div>';
 }
@@ -244,9 +244,9 @@ var stg='<div class="stg"><div class="nm"><div class="dm-disp">'+esc(NAME)+'</di
 '<button class="dm-pill" style="position:absolute;right:12px;top:52px" data-act="linkmenu">'+linkName()+'</button>' +
 col('To phone',[['File','file','sendfile'],['Clipboard','clip','sendclip'],[S.ring?'Stop':'Ring','bell','ring']],'left') +
 col('From phone',[['Screenshot','shot','shot'],[S.rec>=0?recTime():'Record','rec','rec'],['Photo','photo','capture','photo'],['Scan','scan','capture','scan']],'right') +
-(S.mirror&&!S.float?'<div class="dm-dock" style="left:120px;top:72px;width:100px;height:180px;font-size:12px">On your<br>desktop</div>':'<button class="dm-phonebtn" data-act="mirror" aria-label="Mirror phone" style="left:120px;top:72px">'+phone(82)+'</button>')+'</div>';
+(S.mirror?'<div class="dm-dock" style="left:120px;top:72px;width:100px;height:180px;font-size:12px">On your<br>desktop</div>':'<button class="dm-phonebtn" data-act="mirror" aria-label="Mirror phone" style="left:120px;top:72px">'+phone(82)+'</button>')+'</div>';
 var t=S.toast;
-return '<div class="dm-pop" role="dialog" aria-label="Moorway menu">'+stg+'<div class="dk"><div style="display:flex;gap:10px"><button class="dm-big dm-disp" data-act="mirror">'+(S.mirror?'Put phone back':'Mirror phone')+'</button><button class="dm-round'+(S.float&&S.mirror?' on':'')+'" data-act="float" aria-label="Float in a corner">'+ic('float',18)+'</button></div>' +
+return '<div class="dm-pop" role="dialog" aria-label="Moorway menu">'+stg+'<div class="dk"><div style="display:flex;gap:10px"><button class="dm-big dm-disp" data-act="mirror">'+(S.mirror?'Put phone back':'Mirror phone')+'</button></div>' +
 '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px"><b>Play phone sound on</b>'+seg('route',S.route,['Phone','Mac','Both'])+'</div><div style="margin-top:10px">'+vol()+'</div>' +
 '<div class="dm-toast">'+mark(20)+'<div><b>'+esc(t.t)+'</b><small>'+esc(t.s)+'</small></div>'+(t.a?'<button class="dm-pill" style="background:none;box-shadow:none" data-act="noop">'+t.a+'</button>':'')+'<button class="dm-gear" data-act="settings" aria-label="Settings">'+ic('gear',17)+'</button></div></div></div>';
 }
@@ -299,15 +299,16 @@ tab:function(v){S.tab=v;S.settings=null;S.folder=-1;},
 settings:function(){S.settings=S.settings?null:'saving';S.menu=false;},
 pane:function(v){S.settings=v;},
 setdone:function(){S.settings=null;},
-mirror:function(){S.mirror=!S.mirror;S.more=false;if(!S.mirror){S.float=false;S.app=null;S.screenOff=false;}else home2mirror();toast(S.mirror?'Mirroring your phone':'Phone is back',S.mirror?'Drag the window anywhere':'Mirror window closed');},
-float:function(){if(!S.mirror){S.mirror=true;S.float=true;}else S.float=!S.float;if(S.float){S.mx=1086;S.my=40;toast('Floating in a corner','Stays on top while you work');}else home2mirror();},
+mirror:function(){S.mirror=!S.mirror;S.more=false;if(!S.mirror){S.app=null;S.screenOff=false;}else home2mirror();toast(S.mirror?'Mirroring your phone':'Phone is back',S.mirror?'Drag the window anywhere':'Mirror window closed');},
+navback:function(){toast('Back','Sent to your phone');},
+navhome:function(){S.app=null;toast('Home','Your phone went to its home screen');},
+navrec:function(){toast('Recent apps','Opened on your phone');},
 more:function(){S.more=!S.more;},
 quality:function(v){S.quality=v;toast('Quality: '+cap(v),v==='auto'?'Moorway picks for the connection':'Applies when the mirror restarts');},
 mopt:function(v){if(v==='border'){S.adv.border=!S.adv.border;toast('Borderless window '+(S.adv.border?'on':'off'),'Changes apply when the mirror restarts');}else S[v]=!S[v];},
 scroff:function(){S.screenOff=!S.screenOff;toast(S.screenOff?'Phone screen off':'Phone screen on',S.screenOff?'The mirror keeps working. Wake it here, not with Power':'');},
-openapp:function(v){S.app=+v;S.mirror=true;S.float=false;home2mirror();toast('Opened '+APPS[v][0]+' in the mirror','On your phone and on this Mac');},
+openapp:function(v){S.app=+v;S.mirror=true;home2mirror();toast('Opened '+APPS[v][0]+' in the mirror','On your phone and on this Mac');},
 appmenu:function(v){S.appMenu=S.appMenu===+v?-1:+v;},
-appfloat:function(v){A.openapp(v);S.float=true;S.mx=1086;S.my=40;},
 appdo:function(v){toast({save:'Saving a copy of the app',un:'Uninstall asks on the phone first',info:'App details'}[v],{save:'Into Downloads on this Mac',un:'Nothing is removed in this demo',info:'Version, size and permissions'}[v]);},
 sys:function(){S.sys=!S.sys;},
 route:function(v){S.route=v;toast('Phone sound plays on '+cap(v),v==='phone'?'Sound stays on the phone':'Streaming to this Mac');},
