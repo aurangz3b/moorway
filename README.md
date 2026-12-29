@@ -4,8 +4,8 @@ A native **macOS (Apple Silicon)** & **Android** continuity utility — transfer
 
 - **Website & Policy Pages:** [moorway.pages.dev](https://moorway.pages.dev)
 - **Download 14-Day Free Trial:** [Latest Release](https://github.com/aurangz3b/moorway/releases/latest)
-- **Pricing:** 14-day full-feature free trial (no card required), then a one-time **$7.99** lifetime license for up to 2 Macs.
-- **Requirements:** macOS 14 Sonoma or later (Apple Silicon) · Android 8.0 or later + Moorway Companion app.
+- **Pricing:** 14-day full-feature free trial (no card required), then a one-time **$7.99** Early Launch Price for a lifetime license for up to 2 Macs (rising to $14.99 later).
+- **Requirements:** macOS 14 Sonoma or later on Apple Silicon (arm64, M1 or later; Intel Macs aren't supported) · Android 8.0 or later + the Moorway Companion APK from the same release.
 - **Support:** [moorwayapps@gmail.com](mailto:moorwayapps@gmail.com)
 
 ## Highlights
