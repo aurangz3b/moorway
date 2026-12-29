@@ -5,228 +5,565 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moorway — Your Android phone, right at home on your Mac</title>
   <meta name="description" content="Moorway is a native macOS utility for Android phones: USB and Wi-Fi file transfers, screen mirroring, audio bridging, photo backup and private local pairing. 14-day free trial, then a $7.99 Early Launch Price for a lifetime license (rising to $14.99 after Apple notarization / v1.0).">
-  <meta name="theme-color" content="#15171A">
+  <meta name="theme-color" content="#143f4a">
+  <meta property="og:title" content="Moorway — Your Android phone, right at home on your Mac">
+  <meta property="og:description" content="Photos, files, apps, mirroring, sound, copied text and notifications — your whole Android phone on one page of your Mac. No cloud in between.">
+  <meta property="og:image" content="https://moorway.pages.dev/shots/mac-one-page-everything-on-the-phone.webp">
+  <meta property="og:url" content="https://moorway.pages.dev/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" href="./favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./demo.css">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./shots/mac-one-page-everything-on-the-phone.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./site.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container">
-      <a class="wordmark" href="./"><img src="./icon-192.png" alt="" width="28" height="28"><span>Moorway</span></a>
-      <nav class="site-nav" aria-label="Primary">
-        <a class="nav-demo" href="./#demo">Live Demo</a>
-        <a href="./#features">Features</a>
-        <a href="./#screens">Screenshots</a>
-        <a href="./#pricing">Pricing</a>
-        <a href="./#support">Support</a>
+  <header class="nav" id="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="./"><img src="./icon-192.png" alt="" width="30" height="30"><span>Moorway</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#tour">Tour</a>
+        <a href="#phone">Phone app</a>
+        <a href="#pair">Pairing</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#support">Support</a>
       </nav>
+      <a class="btn btn-cream btn-sm nav-cta" href="https://github.com/aurangz3b/moorway/releases/latest">Download</a>
     </div>
+    <div class="rope-progress" aria-hidden="true"><span id="ropeBar"></span></div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="container hero-inner">
-        <h1>Your Android phone, right at home on your Mac</h1>
-        <p class="lede">Files, screen mirroring, your phone's sound and photo backup, over USB or your own Wi-Fi, with no cloud in between.</p>
-        <div class="hero-actions">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <svg class="harbour" id="harbour" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <defs>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ffebcf" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ffebcf" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="sky"><rect x="0" y="0" width="1920" height="730"/></clipPath>
+        </defs>
+        <rect width="1920" height="1200" fill="#143f4a"/>
+        <g clip-path="url(#sky)"><g class="arcs">
+          <circle class="arc a1" cx="960" cy="730" r="712" fill="#38545f"/>
+          <circle class="arc a2" cx="960" cy="730" r="540" fill="#75606a"/>
+          <circle class="arc a3" cx="960" cy="730" r="384" fill="#c06e66"/>
+          <circle class="arc a4" cx="960" cy="730" r="252" fill="#f18c68"/>
+          <circle class="arc a5" cx="960" cy="730" r="160" fill="#ffb987"/>
+          <circle class="sun-glow" cx="960" cy="730" r="220" fill="url(#sunGlow)"/>
+          <circle class="arc sun" cx="960" cy="730" r="88" fill="#ffebcf"/>
+        </g></g>
+        <g class="birds" aria-hidden="true">
+          <path class="bird b1" d="M0 0 q9 -9 18 0 q9 -9 18 0" />
+          <path class="bird b2" d="M0 0 q7 -7 14 0 q7 -7 14 0" />
+          <path class="bird b3" d="M0 0 q6 -6 12 0 q6 -6 12 0" />
+        </g>
+        <g class="hills" data-par="0.1">
+          <path d="M0 543 C120 555 220 590 330 630 C450 672 590 700 730 730 L0 730Z" fill="#0f3641"/>
+          <path d="M1125 730 C1190 700 1260 690 1370 668 C1480 640 1560 640 1660 600 C1740 570 1820 556 1920 540 L1920 730Z" fill="#2a5862"/>
+        </g>
+        <rect y="730" width="1920" height="182" fill="#1a525d"/>
+        <rect y="912" width="1920" height="216" fill="#13444f"/>
+        <rect y="1128" width="1920" height="72" fill="#0d3640"/>
+        <g class="refl">
+          <rect x="862" y="744" width="196" height="9" rx="4.5" fill="#ffd3a6"/>
+          <rect x="888" y="770" width="150" height="9" rx="4.5" fill="#ffd3a6" opacity=".9"/>
+          <rect x="856" y="797" width="154" height="9" rx="4.5" fill="#f3c9a0" opacity=".85"/>
+          <rect x="918" y="826" width="146" height="9" rx="4.5" fill="#e8c3a0" opacity=".8"/>
+          <rect x="882" y="857" width="108" height="9" rx="4.5" fill="#d5b89c" opacity=".7"/>
+          <rect x="940" y="891" width="94" height="9" rx="4.5" fill="#c4ae97" opacity=".6"/>
+          <rect x="898" y="929" width="80" height="9" rx="4.5" fill="#a89a88" opacity=".5"/>
+          <rect x="952" y="972" width="62" height="9" rx="4.5" fill="#8f897d" opacity=".45"/>
+          <rect x="912" y="1022" width="52" height="9" rx="4.5" fill="#7a7c73" opacity=".4"/>
+        </g>
+        <g class="waves" stroke="#2e6b75" stroke-width="6" stroke-linecap="round">
+          <line class="wv w1" x1="70" y1="828" x2="156" y2="828"/>
+          <line class="wv w2" x1="396" y1="797" x2="564" y2="797"/>
+          <line class="wv w3" x1="252" y1="863" x2="360" y2="863"/>
+          <line class="wv w1" x1="1212" y1="782" x2="1356" y2="782"/>
+          <line class="wv w2" x1="1452" y1="840" x2="1596" y2="840"/>
+          <line class="wv w3" x1="1152" y1="890" x2="1236" y2="890"/>
+          <line class="wv w2" x1="504" y1="960" x2="672" y2="960"/>
+          <line class="wv w1" x1="1728" y1="924" x2="1872" y2="924"/>
+          <line class="wv w3" x1="1308" y1="974" x2="1512" y2="974"/>
+          <line class="wv w1" x1="300" y1="1046" x2="420" y2="1046"/>
+          <line class="wv w2" x1="1116" y1="1080" x2="1272" y2="1080"/>
+          <line class="wv w3" x1="1560" y1="1116" x2="1704" y2="1116"/>
+          <line class="wv w1" x1="672" y1="1122" x2="780" y2="1122"/>
+        </g>
+        <g class="mooring" data-sail="1">
+          <path class="moor-rope" d="M640 884 C670 900 700 880 724 846" fill="none" stroke="#ff7d5e" stroke-width="4" stroke-linecap="round">
+            <animate attributeName="d" dur="5s" repeatCount="indefinite" values="M640 884 C670 900 700 880 724 846;M640 884 C672 892 704 874 724 850;M640 884 C670 900 700 880 724 846" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+          </path>
+          <g class="buoy">
+            <ellipse cx="622" cy="893" rx="20" ry="5" fill="#0d3640" opacity=".5"/>
+            <path d="M604 888 C604 860 640 860 640 888Z" fill="#fdf1de"/>
+            <rect x="604" y="880" width="36" height="8" fill="#ff7d5e"/>
+          </g>
+          <g class="boat">
+            <ellipse cx="806" cy="888" rx="70" ry="10" fill="#0d3640" opacity=".55"/>
+            <path d="M808 706 L808 845" stroke="#fdf1de" stroke-width="5"/>
+            <path d="M808 706 L734 844 M808 706 L876 844" stroke="#c9cfc9" stroke-width="2" fill="none"/>
+            <path class="flag" d="M811 708 L842 718 L811 728Z" fill="#ff7d5e"/>
+            <path d="M780 842 C784 826 834 826 846 842Z" fill="#dccbb3"/>
+            <path d="M724 843 L882 843 C878 866 858 878 806 878 C760 878 738 866 724 843Z" fill="#fdf1de"/>
+            <path d="M730 856 L876 856 L873 864 L734 864Z" fill="#ff7d5e"/>
+          </g>
+        </g>
+      </svg>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="wrap hero-copy">
+        <a class="pill-new rv" href="#tour"><span class="dot"></span>New · your whole phone on one page<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+        <h1 class="split" data-split>Your Android phone, <em>right at home</em> on your Mac</h1>
+        <p class="lede rv" style="--d:.5s">Photos, files, apps, mirroring, sound, copied text and notifications. Over USB, your own Wi-Fi or your phone's hotspot, with no cloud in between.</p>
+        <div class="hero-actions rv" style="--d:.65s">
           <div class="dl-group">
-            <a class="btn btn-primary" href="https://github.com/aurangz3b/moorway/releases/latest">Download for Mac — 14-day free trial</a>
+            <a class="btn btn-cream btn-lg magnetic" href="https://github.com/aurangz3b/moorway/releases/latest">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+              Download for Mac — 14-day free trial
+            </a>
             <span class="chip-req"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/><path d="M6 1.5v2M10 1.5v2M6 12.5v2M10 12.5v2M1.5 6h2M1.5 10h2M12.5 6h2M12.5 10h2"/></svg><span>Requires Apple Silicon · <span class="mono">arm64</span>, M1 or later · macOS 14+</span></span>
           </div>
-          <a class="btn btn-secondary" href="#pricing">Early Launch Price — <span class="mono">$7.99</span> one-time</a>
+          <a class="btn btn-glass btn-lg" href="#pricing">Early Launch Price — <span class="mono">$7.99</span> one-time</a>
         </div>
-        <p class="hero-note">On your phone, install the matching <strong>Moorway Companion APK</strong> from the <a href="https://github.com/aurangz3b/moorway/releases/latest">same latest release</a> for the new QR or 6-digit pairing. · <a href="#first-launch">First-launch note ↓</a></p>
+        <p class="hero-note rv" style="--d:.8s">On your phone, install the matching <strong>Moorway Companion APK</strong> from the <a href="https://github.com/aurangz3b/moorway/releases/latest">same latest release</a>. · <a href="#first-launch">First-launch note ↓</a></p>
       </div>
     </section>
 
-    <div class="container">
-      <!-- Interactive demo (desktop ≥ 900px, needs JS). The screenshot below is the fallback. -->
-      <div class="demo" id="demo"></div>
-      <figure class="shot shot-hero">
-        <img src="./screenshots/mac-main-window.webp" width="1600" height="1050" fetchpriority="high" decoding="async"
-             alt="Moorway's Mac window: the phone on the left, tied to its Wi-Fi peg, with a Mirror phone button, Play phone sound on Phone, Mac or Both, media keys and volume, and To phone (File, Clipboard, Ring) and From phone (Screenshot, Record, Photo, Scan) buttons. On the right, the Connection tab shows Automatic, Cable and Wi-Fi, and the paired OnePlus Nord CE 3 Lite 5G with an AES-256-GCM badge, Forget and Disconnect.">
-        <figcaption>The Mac window: your phone in its berth, and the Connection tab with every paired phone.</figcaption>
-      </figure>
-      <p class="download-note first-launch" id="first-launch">First launch: while Moorway is self-signed, macOS shows a one-time Gatekeeper prompt. Choose <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, and it opens normally from then on.</p>
+    <!-- ============ STAGE (Mac window rising from the water) ============ -->
+    <section class="stage-sec" aria-label="Moorway on the Mac and on the phone">
+      <div class="wrap">
+        <div class="stage" id="stage">
+          <div class="mac" id="stageMac">
+            <img src="./shots/mac-one-page-everything-on-the-phone.webp"
+                 srcset="./shots/mac-one-page-everything-on-the-phone-sm.webp 1100w, ./shots/mac-one-page-everything-on-the-phone.webp 1920w"
+                 sizes="(max-width: 900px) 100vw, 1180px" width="1920" height="1227" fetchpriority="high" decoding="async"
+                 alt="Moorway's Mac window, all on one page. On the left, a OnePlus Nord CE 3 Lite 5G at 41% is tied by a coral rope to its Wi-Fi peg, with a Mirror phone button, Play phone sound on Phone, Mac or Both, media keys and volume, and To phone and From phone buttons. On the right: a search field, Copied on your phone, then Photos from Today and Yesterday with Back up now, Files with DCIM, Download, Documents, Pictures, Music and Movies and the newest files, and a grid of the phone's apps with Install APK.">
+            <div class="mac-glare" aria-hidden="true"></div>
+          </div>
+          <div class="stage-phone" id="stagePhone">
+            <div class="phone"><img src="./shots/and-one-page.webp" width="540" height="1200" decoding="async"
+              alt="Moorway's Android app, all on one page: the Mac tied to the phone by a rope, Connected and encrypted, Use as trackpad, Lock, Screenshot, Mute, Screen off and More, Send to Mac with recent photos, Files, Camera and Scan, and Copied text."></div>
+          </div>
+          <div class="float-chip c1" aria-hidden="true"><span class="ic ic-lock"></span> AES-256-GCM bridge</div>
+          <div class="float-chip c2" aria-hidden="true"><span class="ic ic-wifi"></span> Connected over Wi-Fi</div>
+          <div class="float-chip c3" aria-hidden="true"><span class="ic ic-check"></span> 2 photos sent</div>
+        </div>
+        <p class="first-launch rv" id="first-launch"><strong>First launch:</strong> while Moorway is self-signed, macOS shows a one-time Gatekeeper prompt. Choose <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, and it opens normally from then on.</p>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>USB</span><i></i><span>Wi-Fi</span><i></i><span>Phone hotspot</span><i></i><span>Screen mirroring</span><i></i><span>Sound on Mac</span><i></i><span>Photo backup</span><i></i><span>Copied text</span><i></i><span>Notifications</span><i></i><span>Trackpad</span><i></i><span>⌘K search</span><i></i><span>Install APK</span><i></i><span>Send to Phone from Finder</span><i></i>
+        <span>USB</span><i></i><span>Wi-Fi</span><i></i><span>Phone hotspot</span><i></i><span>Screen mirroring</span><i></i><span>Sound on Mac</span><i></i><span>Photo backup</span><i></i><span>Copied text</span><i></i><span>Notifications</span><i></i><span>Trackpad</span><i></i><span>⌘K search</span><i></i><span>Install APK</span><i></i><span>Send to Phone from Finder</span><i></i>
+      </div>
     </div>
 
-    <div class="container">
-      <div class="requirements" aria-label="System requirements">
-        <div class="requirement">
-          <span class="label">Mac</span>
-          <span class="value">macOS 14 Sonoma or later · Apple Silicon (<span class="mono">arm64</span>, M1 or later). Intel Macs aren't supported.</span>
+    <!-- ============ TOUR (sticky scrollytelling) ============ -->
+    <section class="tour" id="tour">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="eyebrow">The Mac app</span>
+          <h2>Everything on your phone, <em>on one page</em></h2>
+          <p>No tabs to dig through. Your phone sits on the left, tied to its peg; everything it holds is on the right, a click from its own page.</p>
         </div>
-        <div class="requirement">
-          <span class="label">Phone</span>
-          <span class="value">Android 8.0 or later + the Moorway Companion APK from the same release</span>
-        </div>
-        <div class="requirement">
-          <span class="label">Connection</span>
-          <span class="value">USB cable or the same local Wi-Fi network</span>
+        <div class="tour-grid">
+          <ol class="steps" id="steps">
+            <li class="step is-on" data-i="0">
+              <span class="step-n">01</span>
+              <h3>One page, everything on the phone</h3>
+              <p>Today's photos, your folders and newest files, and every app — refreshing by themselves. Mirror the phone, pick where its sound plays, and send a file, the clipboard or a ring with one click.</p>
+              <img class="step-img" src="./shots/mac-one-page-everything-on-the-phone-sm.webp" width="1100" height="703" loading="lazy" alt="">
+            </li>
+            <li class="step" data-i="1">
+              <span class="step-n">02</span>
+              <h3>Photos, by the day</h3>
+              <p>Pick a few and <strong>Copy to Mac</strong>, or press <strong>Back up now</strong> and Moorway files new camera photos by year and month.</p>
+              <img class="step-img" src="./shots/mac-photos-opened-sm.webp" width="1100" height="703" loading="lazy" alt="">
+            </li>
+            <li class="step" data-i="2">
+              <span class="step-n">03</span>
+              <h3>Files, side by side</h3>
+              <p>Your Mac on one side, the phone's storage on the other. Drag across either way. In Finder, right-click any file and choose <em>Send to Phone with Moorway</em> — if the phone is away, it waits in a queue.</p>
+              <img class="step-img" src="./shots/mac-files-opened-sm.webp" width="1100" height="703" loading="lazy" alt="">
+            </li>
+            <li class="step" data-i="3">
+              <span class="step-n">04</span>
+              <h3>Every app, one click from the mirror</h3>
+              <p>All your apps with their real icons. Open one straight in the mirror, save a copy, or drop in an APK with <strong>Install APK</strong>.</p>
+              <img class="step-img" src="./shots/mac-apps-opened-sm.webp" width="1100" height="703" loading="lazy" alt="">
+            </li>
+            <li class="step" data-i="4">
+              <span class="step-n">05</span>
+              <h3>Search covers everything</h3>
+              <p>Press <kbd>⌘</kbd><kbd>K</kbd> and type. Photos, files, apps and settings come up together — plus things to do right now, like <em>Take a screenshot</em>.</p>
+              <img class="step-img" src="./shots/mac-search-covers-everything-sm.webp" width="1100" height="703" loading="lazy" alt="">
+            </li>
+            <li class="step" data-i="5">
+              <span class="step-n">06</span>
+              <h3>How it connects, from the Wi-Fi button</h3>
+              <p>Automatic, Cable or Wi-Fi. <em>Stay connected after unplugging</em> moves to Wi-Fi or your hotspot by itself.</p>
+              <img class="step-img" src="./shots/mac-how-it-connects-from-the-wi-fi-button-sm.webp" width="1100" height="703" loading="lazy" alt="">
+            </li>
+            <li class="step" data-i="6">
+              <span class="step-n">07</span>
+              <h3>Your phones, from the phone's name</h3>
+              <p>Switch phones, disconnect, or <strong>Add a phone</strong> with a QR code or six digits. Every phone you've used is one click away.</p>
+              <img class="step-img" src="./shots/mac-your-phones-from-the-phones-name-sm.webp" width="1100" height="703" loading="lazy" alt="">
+            </li>
+          </ol>
+          <div class="tour-stick">
+            <div class="tour-stage" id="tourStage">
+              <div class="tour-frame">
+                <img class="tour-img is-on" data-i="0" src="./shots/mac-one-page-everything-on-the-phone.webp" width="1920" height="1227" loading="lazy" decoding="async" alt="Moorway's Mac window with photos, files and apps on one page.">
+                <img class="tour-img" data-i="1" src="./shots/mac-photos-opened.webp" width="1920" height="1227" loading="lazy" decoding="async" alt="Photos opened: Today, Yesterday and Sunday 27 December, with 2 photos selected and a Copy to Mac button.">
+                <img class="tour-img" data-i="2" src="./shots/mac-files-opened.webp" width="1920" height="1227" loading="lazy" decoding="async" alt="Files opened: the Mac's Downloads folder beside the phone's internal storage, with Connection.png selected and Copy to Mac.">
+                <img class="tour-img" data-i="3" src="./shots/mac-apps-opened.webp" width="1920" height="1227" loading="lazy" decoding="async" alt="Apps opened: 42 apps on this phone in a grid, with Install APK.">
+                <img class="tour-img" data-i="4" src="./shots/mac-search-covers-everything.webp" width="1920" height="1227" loading="lazy" decoding="async" alt="Searching for screen shows matching photos, files, the Screen recorder app, and Take a screenshot and Record the screen.">
+                <img class="tour-img" data-i="5" src="./shots/mac-how-it-connects-from-the-wi-fi-button.webp" width="1920" height="1227" loading="lazy" decoding="async" alt="How it connects: Automatic, Cable and Wi-Fi, Stay connected after unplugging, and Use your phone's internet over the cable.">
+                <img class="tour-img" data-i="6" src="./shots/mac-your-phones-from-the-phones-name.webp" width="1920" height="1227" loading="lazy" decoding="async" alt="Your phones: the OnePlus connected over Wi-Fi with Disconnect, a Redmi with Connect, and Add a phone with a QR code and a six-digit code.">
+                <div class="cursor" id="tourCursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg><span class="click-ring"></span></div>
+              </div>
+              <div class="tour-dots" id="tourDots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head">
-          <h2>Everything your phone and Mac should do together</h2>
-          <p>One quiet menu-bar app, built natively for macOS.</p>
+    <!-- ============ PHONE APP ============ -->
+    <section class="phone-sec" id="phone">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="eyebrow">The Android app</span>
+          <h2>And the phone app is <em>one page, too</em></h2>
+          <p>Moorway Companion puts your Mac in your hand: use the phone as a trackpad, lock or mute the Mac, send photos across, and keep the last 25 things you copied on either side.</p>
         </div>
-        <div class="features">
-          <article class="card feature">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7M4 12h10M4 17h6"/><path d="M15 15l3 3 4-5"/></svg></div>
-            <h3>Pair in seconds</h3>
-            <p>Pair with a QR code, a 6-digit code, or just press <strong>Pair</strong> with the cable in. Pick Automatic, Cable or Wi-Fi under <em>How it connects</em>, switch phones from the phone's name, and <strong>Forget</strong> any one of them.</p>
+        <div class="fan" id="fan">
+          <figure class="fan-ph" style="--i:-2"><div class="phone"><img src="./shots/and-trackpad.webp" width="540" height="1200" loading="lazy" alt="Trackpad: slide to move, tap to click, two fingers to scroll, with Click, Right click, shortcut keys and Type on your Mac."></div><figcaption>Trackpad</figcaption></figure>
+          <figure class="fan-ph" style="--i:-1"><div class="phone"><img src="./shots/and-sending-photos.webp" width="540" height="1200" loading="lazy" alt="Sending 2 photos to the Mac, with a progress bar and a Cancel button."></div><figcaption>Sending photos</figcaption></figure>
+          <figure class="fan-ph" style="--i:0"><div class="phone"><img src="./shots/and-one-page.webp" width="540" height="1200" loading="lazy" alt="The Android app's one page: Connected and encrypted, Use as trackpad, quick buttons, Send to Mac and Copied text."></div><figcaption>One page</figcaption></figure>
+          <figure class="fan-ph" style="--i:1"><div class="phone"><img src="./shots/and-notifications.webp" width="540" height="1200" loading="lazy" alt="Notifications shown on your Mac: Messages, Calendar, Phone, Mail and Trains."></div><figcaption>Notifications</figcaption></figure>
+          <figure class="fan-ph" style="--i:2"><div class="phone"><img src="./shots/and-copied-text.webp" width="540" height="1200" loading="lazy" alt="Copied text: the last 25 things copied on either side, each with Copy, and Send clipboard to Mac."></div><figcaption>Copied text</figcaption></figure>
+        </div>
+        <div class="phone-chips rv">
+          <span>Use as trackpad</span><span>Lock · Screenshot · Mute · Screen off</span><span>Send to Mac</span><span>Copied text</span><span>Notifications on your Mac</span><span>Ring · Empty Trash</span>
+        </div>
+      </div>
+      <div class="reel" aria-label="More screens from the Android app">
+        <div class="reel-track" id="reelTrack">
+          <figure><div class="phone sm"><img src="./shots/and-the-whole-page-top-to-bottom.webp" width="540" height="1620" decoding="async" alt="The whole Android page, top to bottom." class="tall"></div><figcaption>The whole page</figcaption></figure>
+          <figure><div class="phone sm"><img src="./shots/and-how-it-connects.webp" width="540" height="1200" decoding="async" alt="How it connects on the phone: Automatic, Cable or Wi-Fi, Share this phone's internet, Mac's address and Reconnect."></div><figcaption>How it connects</figcaption></figure>
+          <figure><div class="phone sm"><img src="./shots/and-more-under-the-round-buttons.webp" width="540" height="1200" decoding="async" alt="More for zeb's mac: Dark mode, Ring and Empty Trash."></div><figcaption>More, under the round buttons</figcaption></figure>
+          <figure><div class="phone sm"><img src="./shots/and-photos.webp" width="540" height="1200" decoding="async" alt="Choosing photos to send: 3 photos selected and a Send button."></div><figcaption>Photos</figcaption></figure>
+          <figure><div class="phone sm"><img src="./shots/and-your-macs-and-adding-one.webp" width="540" height="1200" decoding="async" alt="Your Macs: zeb's mac connected, Office iMac, and Add a Mac."></div><figcaption>Your Macs, and adding one</figcaption></figure>
+          <figure><div class="phone sm"><img src="./shots/and-typing-the-six-digits.webp" width="540" height="1200" decoding="async" alt="Typing the six digits shown beside the code on your Mac."></div><figcaption>Typing the six digits</figcaption></figure>
+          <figure><div class="phone sm"><img src="./shots/and-no-mac-connected.webp" width="540" height="1200" decoding="async" alt="No Mac connected: Scan the code or Type the six digits, and Macs you've used."></div><figcaption>No Mac connected</figcaption></figure>
+          <figure><div class="phone sm"><img src="./shots/and-notifications-the-first-time.webp" width="540" height="1200" decoding="async" alt="Get notifications on your Mac: Android asks you first, then Open the list."></div><figcaption>Notifications, the first time</figcaption></figure>
+          <figure><div class="phone sm"><img src="./shots/and-settings.webp" width="540" height="1200" decoding="async" alt="Settings: what Android lets Moorway use — Photos and videos, Notifications and Camera."></div><figcaption>Settings</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAIRING ============ -->
+    <section class="pair-sec" id="pair">
+      <div class="wrap pair-grid">
+        <div class="pair-copy rv">
+          <span class="eyebrow">Pairing</span>
+          <h2>Tie up in <em>seconds</em></h2>
+          <p>Open Moorway on the phone and scan the code on your Mac, or type the six digits beside it. It works over a cable, any Wi-Fi you both share, or your phone's hotspot — and you only do it once per phone.</p>
+          <ul class="ticks">
+            <li>QR code or 6-digit pairing</li>
+            <li>Switch, disconnect or forget any phone from its name</li>
+            <li>Everything over the Companion bridge is encrypted with AES-256-GCM</li>
+          </ul>
+        </div>
+        <div class="pair-demo rv" id="pairDemo" aria-hidden="true">
+          <div class="pd-mac">
+            <div class="pd-bar"><i></i><i></i><i></i></div>
+            <div class="pd-title">Connect your phone</div>
+            <div class="pd-body">
+              <div class="pd-qr" id="pdQr"></div>
+              <div>
+                <div class="pd-code" id="pdCode">482 913</div>
+                <div class="pd-sub">sample code</div>
+              </div>
+            </div>
+          </div>
+          <svg class="pd-rope" viewBox="0 0 200 120" preserveAspectRatio="none"><path id="pdRope" d="M10 60 C60 110 140 110 190 60"/></svg>
+          <div class="pd-phone">
+            <div class="pd-ptitle">Type the six digits</div>
+            <div class="pd-boxes" id="pdBoxes"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+            <div class="pd-status" id="pdStatus"><span class="pd-dot"></span><span id="pdStatusText">Not connected</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT CONNECTS (rope you can pull) ============ -->
+    <section class="connect-sec" id="connect">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="eyebrow">How it connects</span>
+          <h2>A rope, not <em>a cloud</em></h2>
+          <p>Moorway goes straight from your phone to your Mac. Pick how — or let it decide. <span class="hint">(Go on, tug the rope.)</span></p>
+        </div>
+        <div class="connect-card rv">
+          <div class="seg" role="tablist" aria-label="Connection mode" id="modeSeg">
+            <button role="tab" aria-selected="true" data-mode="auto">Automatic</button>
+            <button role="tab" aria-selected="false" data-mode="cable">Cable</button>
+            <button role="tab" aria-selected="false" data-mode="wifi">Wi-Fi</button>
+            <span class="seg-thumb" aria-hidden="true"></span>
+          </div>
+          <div class="rope-scene" id="ropeScene">
+            <svg viewBox="0 0 900 300" id="ropeSvg" aria-hidden="true">
+              <defs>
+                <linearGradient id="postG" x1="0" x2="1"><stop offset="0" stop-color="#fdf1de"/><stop offset="1" stop-color="#e9dcc6"/></linearGradient>
+              </defs>
+              <path class="water-l" d="M0 262 H900" />
+              <g class="post">
+                <rect x="86" y="70" width="34" height="200" rx="17" fill="url(#postG)"/>
+                <rect x="86" y="96" width="34" height="12" fill="#ff7d5e"/>
+                <text x="103" y="296" text-anchor="middle">Mac</text>
+              </g>
+              <g class="post">
+                <rect x="780" y="70" width="34" height="200" rx="17" fill="url(#postG)"/>
+                <rect x="780" y="96" width="34" height="12" fill="#ff7d5e"/>
+                <text x="797" y="296" text-anchor="middle">Phone</text>
+              </g>
+              <path id="ropePath" class="rope" d="M120 102 Q450 200 780 102"/>
+              <circle id="ropeKnot" r="12" cx="450" cy="150" class="knot"/>
+              <g id="packets"></g>
+            </svg>
+          </div>
+          <div class="mode-text" id="modeText">
+            <h3>Automatic</h3>
+            <p>Cable when plugged in, Wi-Fi when not. Moorway hands over by itself — even to your phone's Personal Hotspot.</p>
+          </div>
+          <div class="toggles">
+            <div class="tg"><div><strong>Stay connected after unplugging</strong><span>Moves to Wi-Fi or your hotspot by itself.</span></div><button class="switch on" aria-pressed="true" aria-label="Stay connected after unplugging"></button></div>
+            <div class="tg"><div><strong>Use your phone's internet over the cable</strong><span>For when there is no Wi-Fi. Still in beta.</span></div><button class="switch" aria-pressed="false" aria-label="Use your phone's internet over the cable"></button></div>
+          </div>
+          <p class="honest"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>The Companion bridge (controls, copied text, alerts, files sent from the phone) is end-to-end encrypted with AES-256-GCM. Wi-Fi debugging for files and mirroring uses ADB port <span class="mono">5555</span>, which isn't encrypted, so use it on networks you trust.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES (bento) ============ -->
+    <section class="feat-sec" id="features">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="eyebrow">Features</span>
+          <h2>Everything your phone and Mac <em>should do together</em></h2>
+          <p>One quiet app, built natively for macOS. No accounts, no cloud uploads, no analytics.</p>
+        </div>
+        <div class="bento">
+          <article class="tile t-mirror rv">
+            <div class="tile-copy">
+              <h3>Mirroring with a real toolbar</h3>
+              <p>Float, Screenshot, Record, Screen off, and a ⋯ menu for quality, always on top, borderless window and arrow keys for Reels. A compatibility video encoder steps in by itself on custom ROMs whose own encoder fails.</p>
+            </div>
+            <div class="viz viz-mirror" aria-hidden="true">
+              <div class="mtb"><span>Float</span><span>Screenshot</span><span class="rec">Record</span><span>Screen off</span><span>⋯</span></div>
+              <div class="mphone"><div class="reels"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            </div>
           </article>
-          <article class="card feature">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
-            <h3>Mirroring with a real toolbar</h3>
-            <p>The phone's Back, Home and Recent apps buttons, Screenshot, Record, Screen off, where the sound plays, and a ⋯ menu for quality, always on top and arrow keys for Reels. Two-finger scrolling works like a finger swipe. A compatibility video encoder steps in by itself on custom ROMs whose own encoder fails.</p>
+          <article class="tile t-sound rv">
+            <h3>Phone sound on your Mac</h3>
+            <p>Play it on the Phone, the Mac or Both.</p>
+            <div class="viz viz-sound" aria-hidden="true">
+              <div class="pseg"><span>Phone</span><span>Mac</span><span>Both</span><b></b></div>
+              <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
           </article>
-          <article class="card feature">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>
-            <h3>Files and Finder, both ways</h3>
-            <p>Files opens straight on the phone's folders. In Finder, right-click any file and choose <em>Send to Phone with Moorway</em>; if the phone is away, it waits in a queue and goes when it's back.</p>
+          <article class="tile t-backup rv">
+            <h3>Photo backup</h3>
+            <p>New camera photos, filed by year and month.</p>
+            <div class="viz viz-backup" aria-hidden="true">
+              <div class="stack"><i style="--c:#f18c68"></i><i style="--c:#9fb4b0"></i><i style="--c:#ffb987"></i><i style="--c:#75606a"></i></div>
+              <div class="bar"><span></span></div>
+              <div class="bk-label"><span>Backing up…</span><span>Backed up just now</span></div>
+            </div>
           </article>
-          <article class="card feature">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
-            <h3>Home: your phone on one page</h3>
-            <p>Today's photos, your folders and newest files, and your apps, each a click away from its own page and refreshing by themselves. Search it all with ⌘K; the bell keeps your phone's notifications.</p>
+          <article class="tile t-clip rv">
+            <h3>Copied text, both ways</h3>
+            <p>Copy on one, paste on the other. The last 25 are kept.</p>
+            <div class="viz viz-clip" aria-hidden="true">
+              <span class="dev dev-mac"></span>
+              <span class="chip-fly">moorway.app/beta</span>
+              <span class="dev dev-ph"></span>
+            </div>
           </article>
-          <article class="card feature">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div>
-            <h3>Sound, photo backup and capture</h3>
-            <p>Play your phone's sound on the Phone, the Mac or Both. Back up new camera photos by year and month, or snap a photo or scan a document straight into the Mac.</p>
+          <article class="tile t-notif rv">
+            <h3>Notifications on your Mac</h3>
+            <p>Your phone's alerts, kept under the bell. Android asks you first.</p>
+            <div class="viz viz-notif" aria-hidden="true">
+              <div class="nt" style="--c:#ff7d5e"><b>Messages</b><span>Your parcel is out for delivery</span></div>
+              <div class="nt" style="--c:#fdf1de"><b>Calendar</b><span>Lab tomorrow at 10:00</span></div>
+              <div class="nt" style="--c:#c06e66"><b>Trains</b><span>The 17:20 is running on time</span></div>
+            </div>
           </article>
-          <article class="card feature">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-            <h3>Private, local, honest about encryption</h3>
-            <p>The Companion bridge (controls, copied text, alerts, files sent from the phone) is end-to-end encrypted with AES-256-GCM. Wi-Fi debugging for files and mirroring uses ADB port 5555, which isn't encrypted, so use it on networks you trust.</p>
+          <article class="tile t-pad rv">
+            <h3>Your phone as a trackpad</h3>
+            <p>Slide to move, tap to click, two fingers to scroll.</p>
+            <div class="viz viz-pad" aria-hidden="true"><span class="pad-dot"></span><span class="pad-ring"></span></div>
+          </article>
+          <article class="tile t-finder rv">
+            <h3>Send to Phone, from Finder</h3>
+            <p>Right-click any file. If the phone is away, it waits in a queue.</p>
+            <div class="viz viz-finder" aria-hidden="true">
+              <div class="menu"><span>Open</span><span>Get Info</span><span>Rename</span><span class="hl">Send to Phone with Moorway</span><span>Share…</span></div>
+            </div>
+          </article>
+          <article class="tile t-search rv">
+            <h3>⌘K finds anything</h3>
+            <p>Photos, files, apps and settings in one search.</p>
+            <div class="viz viz-search" aria-hidden="true">
+              <div class="sbox"><span class="typed" id="typed"></span><span class="caret"></span><kbd>⌘K</kbd></div>
+              <div class="sres"><span>Screenshots <em>DCIM</em></span><span>Screen recording 26 Dec.mp4 <em>Movies</em></span><span>Take a screenshot <em>Do it now</em></span></div>
+            </div>
+          </article>
+          <article class="tile t-capture rv">
+            <h3>Capture into the Mac</h3>
+            <p>Screenshot, record, snap a photo or scan a document straight from the phone.</p>
+            <div class="viz viz-capture" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg>Screenshot</span>
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Record</span>
+              <span><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M9 7l1.5-3h3L15 7"/></svg>Photo</span>
+              <span><svg viewBox="0 0 24 24"><path d="M5 5h14v4H5zM5 15h14v4H5zM3 12h18"/></svg>Scan</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="screens">
-      <div class="container">
-        <div class="section-head">
-          <h2>See it in action</h2>
-          <p>Reach your phone from the menu bar, mirror it beside your work, and send things from the phone itself.</p>
-        </div>
-        <div class="shots">
-          <figure class="shot">
-            <img src="./screenshots/mac-menu-bar.webp" width="820" height="1061" loading="lazy" decoding="async"
-                 alt="Moorway's menu bar panel: To phone (File, Clipboard, Ring) and From phone (Screenshot, Record, Photo, Scan) beside the phone, a Mirror phone button, Play phone sound on Phone, Mac or Both, media keys and a volume slider.">
-            <figcaption><strong>Menu bar panel</strong> Send, capture, mirror and route sound without opening a window.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="./screenshots/mac-mirror-window.webp" width="679" height="1400" loading="lazy" decoding="async"
-                 alt="The phone mirrored on the Mac in its own window with a teal Moorway title bar, showing a music player.">
-            <figcaption><strong>Mirror</strong> Your phone in its own window, with its sound on the Mac if you like.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="./screenshots/android-companion-home.webp" width="630" height="1400" loading="lazy" decoding="async"
-                 alt="The Moorway Companion app on Android, connected over Wi-Fi: a laptop tied to the phone by a rope, Ring Mac, a strip of recent photos, Files, Camera and Scan, Clipboard Send, Play media on Phone, Mac or Both, media keys and volume, and Home, Trackpad, Alerts and Actions tabs.">
-            <figcaption><strong>Moorway Companion</strong> The Android app: send photos and files, share the clipboard, and control your Mac.</figcaption>
-          </figure>
+    <!-- ============ REQUIREMENTS ============ -->
+    <section class="req-sec">
+      <div class="wrap">
+        <div class="reqs rv" aria-label="System requirements">
+          <div class="req"><span class="label">Mac</span><span class="value">macOS 14 Sonoma or later · Apple Silicon (<span class="mono">arm64</span>, M1 or later). Intel Macs aren't supported.</span></div>
+          <div class="req"><span class="label">Phone</span><span class="value">Android 8.0 or later + the Moorway Companion APK from the same release</span></div>
+          <div class="req"><span class="label">Connection</span><span class="value">USB cable, the same local Wi-Fi network, or your phone's hotspot</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="pricing">
-      <div class="container">
-        <div class="section-head">
+    <!-- ============ PRICING ============ -->
+    <section class="price-sec" id="pricing">
+      <div class="wrap">
+        <div class="sec-head rv">
           <span class="badge">Early Launch Price</span>
-          <h2>One price. Yours to keep.</h2>
+          <h2>One price. <em>Yours to keep.</em></h2>
           <p>Try every feature free for 14 days, then buy once if Moorway earns a place on your Mac.</p>
         </div>
-        <div class="card pricing-card">
-          <div class="pricing-top">
-            <div>
-              <h3>Early Launch Price — <span class="mono">$7.99</span> one-time</h3>
-              <p class="sub">Price goes up to <span class="mono">$14.99</span> after Apple notarization / v1.0. Lifetime license for up to 2 Macs, no subscription.</p>
+        <div class="price-card rv" id="priceCard">
+          <div class="price-in">
+            <div class="price-top">
+              <div>
+                <h3>Early Launch Price — <span class="mono">$7.99</span> one-time</h3>
+                <p class="sub">Price goes up to <span class="mono">$14.99</span> after Apple notarization / v1.0. Lifetime license for up to 2 Macs, no subscription.</p>
+              </div>
+              <div class="price">
+                <div class="was" aria-label="Regular price $14.99"><span>$14.99</span></div>
+                <div class="amount"><span class="cur">$</span><span id="priceNum">7.99</span></div>
+                <div class="terms">USD · one-time</div>
+              </div>
             </div>
-            <div class="price">
-              <div class="was" aria-label="Regular price $14.99">$14.99</div>
-              <div class="amount">$7.99</div>
-              <div class="terms">USD · one-time</div>
+            <ul class="checklist">
+              <li>14-day full-feature free trial, no card required</li>
+              <li>Activates on up to 2 Macs</li>
+              <li>Deactivate a Mac yourself anytime in <code>Settings → License</code></li>
+              <li>License key delivered automatically by email after purchase</li>
+              <li>Free updates for all <code>v1.x</code> releases</li>
+            </ul>
+            <div class="price-actions">
+              <a class="btn btn-cream magnetic" href="https://github.com/aurangz3b/moorway/releases/latest">Download 14-Day Free Trial</a>
+              <a class="btn btn-coral" href="https://checkout.dodopayments.com/buy/pdt_0Nv8dfYZIIbpWgHodGNyO?quantity=1">Buy for <span class="mono">$7.99</span></a>
+              <a class="btn btn-glass" href="./refunds/">Refund Policy</a>
             </div>
+            <p class="note"><strong>Apple Silicon only</strong> (<span class="mono">arm64</span>, M1 or later). Install the matching Moorway Companion APK on your phone from the same latest release.</p>
+            <p class="note">First launch: while Moorway is self-signed, macOS shows a one-time Gatekeeper prompt. Choose <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, and it opens normally from then on.</p>
+            <p class="fine">Price shown in US dollars, plus applicable local taxes calculated at checkout. Payments, invoicing and tax handling are processed by Dodo Payments, our Merchant of Record. Buy here or from inside the app under <code>Settings → License → Buy</code>.</p>
           </div>
-          <ul class="checklist">
-            <li>14-day full-feature free trial, no card required</li>
-            <li>Activates on up to 2 Macs</li>
-            <li>Deactivate a Mac yourself anytime in <code>Settings → License</code></li>
-            <li>License key delivered automatically by email after purchase</li>
-            <li>Free updates for all <code>v1.x</code> releases</li>
-          </ul>
-          <div class="pricing-actions">
-            <a class="btn btn-primary" href="https://github.com/aurangz3b/moorway/releases/latest">Download 14-Day Free Trial</a>
-            <a class="btn btn-secondary" href="https://checkout.dodopayments.com/buy/pdt_0Nv8dfYZIIbpWgHodGNyO?quantity=1">Buy for <span class="mono">$7.99</span></a>
-            <a class="btn btn-secondary" href="./refunds/">Refund Policy</a>
-          </div>
-          <p class="download-note"><strong>Apple Silicon only</strong> (<span class="mono">arm64</span>, M1 or later). Install the matching Moorway Companion APK on your phone from the same latest release.</p>
-          <p class="download-note">First launch: while Moorway is self-signed, macOS shows a one-time Gatekeeper prompt. Choose <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, and it opens normally from then on.</p>
-          <p class="fine-print">Price shown in US dollars, plus applicable local taxes calculated at checkout. Payments, invoicing and tax handling are processed by Dodo Payments, our Merchant of Record. Buy here or from inside the app under <code>Settings → License → Buy</code>.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="support">
-      <div class="container">
-        <div class="section-head">
-          <h2>Questions &amp; support</h2>
+    <!-- ============ FAQ ============ -->
+    <section class="faq-sec" id="support">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="eyebrow">Support</span>
+          <h2>Questions &amp; <em>answers</em></h2>
         </div>
         <div class="faq">
-          <details class="card">
+          <details class="rv">
             <summary>Does Moorway run on Intel Macs?</summary>
             <div class="answer">No. Moorway is built for Apple Silicon (<code>arm64</code>, M1 or later) and needs macOS 14 Sonoma or later.</div>
           </details>
-          <details class="card">
+          <details class="rv">
             <summary>What do I install on my phone?</summary>
-            <div class="answer">The Moorway Companion APK from the <a href="https://github.com/aurangz3b/moorway/releases/latest">same latest release</a> as the Mac app. Matching versions keep the QR and 6-digit pairing working. Then open <strong>Connection → Add a phone</strong> on the Mac and scan the QR code or type the six digits.</div>
+            <div class="answer">The Moorway Companion APK from the <a href="https://github.com/aurangz3b/moorway/releases/latest">same latest release</a> as the Mac app. Matching versions keep the QR and 6-digit pairing working. Then, on the Mac, click the phone's name and choose <strong>Add a phone</strong>, and scan the QR code or type the six digits on the phone.</div>
           </details>
-          <details class="card">
+          <details class="rv">
             <summary>How does the 14-day free trial work?</summary>
             <div class="answer">The trial starts the first time you open Moorway. Every feature is unlocked for 14 days, no card or account required. Settings shows how many days are left, and a gentle reminder appears in the last three days.</div>
           </details>
-          <details class="card">
+          <details class="rv">
             <summary>How do I activate my license?</summary>
             <div class="answer">After purchase, your license key arrives by email. Open Moorway, go to <code>Settings → License</code>, paste the key and click <strong>Activate</strong>. Moorway rechecks the key quietly about once a week and keeps working offline for up to 30 days between checks.</div>
           </details>
-          <details class="card">
+          <details class="rv">
             <summary>Can I move my license to a new Mac?</summary>
             <div class="answer">Yes. A license activates on up to 2 Macs at a time. To switch, open <code>Settings → License</code> on the old Mac and choose <strong>Deactivate this Mac</strong>, then activate the same key on the new one.</div>
           </details>
-          <details class="card">
+          <details class="rv">
             <summary>How do I get support or a refund?</summary>
             <div class="answer">Email <a href="mailto:moorwayapps@gmail.com">moorwayapps@gmail.com</a>. If Moorway isn't working for you, we'll help troubleshoot — or refund you within 14 days of purchase, as described in our <a href="./refunds/">Refund Policy</a>.</div>
           </details>
         </div>
-        <div class="card support-box">
+        <div class="support-box rv">
           <p><strong>Need help?</strong> We usually reply within 24 hours.</p>
-          <a class="btn btn-secondary" href="mailto:moorwayapps@gmail.com"><span class="mono">moorwayapps@gmail.com</span></a>
+          <a class="btn btn-glass" href="mailto:moorwayapps@gmail.com"><span class="mono">moorwayapps@gmail.com</span></a>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final" aria-label="Download Moorway">
+      <div class="final-sky" aria-hidden="true">
+        <i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><i class="r r4"></i><i class="r r5"></i><i class="r sunf"></i>
+        <div class="final-sea"><span></span><span></span><span></span></div>
+        <svg class="final-boat" viewBox="0 0 170 180"><path d="M84 6 L84 140" stroke="#fdf1de" stroke-width="5"/><path d="M84 6 L10 138 M84 6 L152 138" stroke="#c9cfc9" stroke-width="2" fill="none"/><path d="M87 8 L118 18 L87 28Z" fill="#ff7d5e"/><path d="M56 136 C60 120 110 120 122 136Z" fill="#dccbb3"/><path d="M0 137 L158 137 C154 160 134 172 82 172 C36 172 14 160 0 137Z" fill="#fdf1de"/><path d="M6 150 L152 150 L149 158 L10 158Z" fill="#ff7d5e"/></svg>
+      </div>
+      <div class="wrap final-copy rv">
+        <h2>Bring your phone <em>home.</em></h2>
+        <p>Free for 14 days. No card, no account, no cloud.</p>
+        <a class="btn btn-cream btn-lg magnetic" href="https://github.com/aurangz3b/moorway/releases/latest">Download for Mac</a>
+        <span class="chip-req light"><span>Apple Silicon · <span class="mono">arm64</span>, M1 or later · macOS 14+</span></span>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
+  <footer class="foot">
+    <div class="wrap foot-grid">
       <div>
-        <div>© 2026 Moorway</div>
-        <div class="operator">Operated by Aurangzeb · India</div>
+        <a class="brand" href="./"><img src="./icon-192.png" alt="" width="26" height="26"><span>Moorway</span></a>
+        <div class="foot-meta">© 2026 Moorway · Operated by Aurangzeb · India</div>
       </div>
-      <nav class="footer-links" aria-label="Legal">
+      <nav class="foot-links" aria-label="Legal">
         <a href="./terms/">Terms of Service</a>
         <a href="./refunds/">Refund Policy</a>
         <a href="./privacy/">Privacy Policy</a>
@@ -234,6 +571,6 @@
       </nav>
     </div>
   </footer>
-  <script src="./demo.js" defer></script>
+  <script src="./site.js" defer></script>
 </body>
 </html>
