@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/moorway-icon-dark-1024.png">
+    <img src="assets/moorway-icon-1024.png" alt="Moorway icon: two mooring posts joined by a coral rope that makes the M" width="128" height="128">
+  </picture>
+</p>
+
 # Moorway — Your Android phone, right at home on your Mac
 
 A native **macOS (Apple Silicon)** & **Android** continuity utility — transfer files, mirror your screen with Mac speaker audio, back up photos, sync clipboards, control media and volume, reply to notifications, and use your phone as a remote trackpad over USB or your local Wi-Fi, with no cloud account in between.
