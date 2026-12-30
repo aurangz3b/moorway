@@ -75,6 +75,13 @@ kbd{font:500 .8em var(--mono);background:rgba(255,255,255,.1);border:1px solid v
 .chip-req svg{width:15px;height:15px;fill:none;stroke:var(--peach);stroke-width:1.4}
 .hero-note{margin:22px auto 0;font-size:14.5px;color:#eef4f3;max-width:640px;text-shadow:0 1px 12px rgba(11,47,56,.8),0 0 2px rgba(11,47,56,.6)}
 .hero-note a{color:var(--sun)}
+.hero-apk{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:22px}
+.hero-apk .hero-note{margin-top:10px}
+.btn-glass svg,.final-apk svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pair-dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.final-apk{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:#fff;font-weight:600;font-size:15px;text-decoration:none;text-shadow:0 1px 12px rgba(11,47,56,.8)}
+.final-apk svg{width:18px;height:18px}
+.final-apk:hover{color:var(--sun);text-decoration:underline}
 
 /* ---------- stage ---------- */
 .stage-sec{position:relative;margin-top:-210px;z-index:2;padding-bottom:40px}
@@ -460,7 +467,7 @@ main{overflow-x:hidden;overflow-x:clip}
   .wrap{padding-left:18px;padding-right:18px}
   .hero-copy{padding-top:96px;padding-bottom:500px}
   .hero h1{font-size:clamp(36px,10.5vw,52px)}
-  .dl-group,.dl-group .btn,.hero-actions>.btn{width:100%}
+  .dl-group,.dl-group .btn,.hero-actions>.btn,.hero-apk .btn,.pair-dl .btn{width:100%}
   .btn-lg{white-space:normal;text-align:center;line-height:1.25;font-size:16px}
   .chip-req{font-size:12px;flex-wrap:wrap;justify-content:center;text-align:center}
   .stage-sec{margin-top:-110px}
