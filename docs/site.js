@@ -41,7 +41,7 @@
 
   /* ---------- nav: background, progress rope, active link ---------- */
   const nav = $('#nav'), bar = $('#ropeBar');
-  const navLinks = $$('.nav-links a');
+  const navLinks = $$('.nav-links a[href^="#"]');   // page links (like ./install/) have no section here
   const sections = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
 
   /* ---------- hero parallax + stage ---------- */

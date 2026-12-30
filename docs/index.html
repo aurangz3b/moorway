@@ -21,6 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="./shots/mac-one-page-everything-on-the-phone.webp" fetchpriority="high">
   <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./try.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,6 +31,7 @@
       <a class="brand" href="./"><img src="./icon-64.png" srcset="./icon-64.png 2x, ./icon-192.png 3x" alt="" width="30" height="30"><span>Moorway</span></a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#tour">Tour</a>
+        <a href="#try">Try it</a>
         <a href="#phone">Phone app</a>
         <a href="#pair">Pairing</a>
         <a href="#features">Features</a>
@@ -243,6 +245,29 @@
               <div class="tour-dots" id="tourDots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRY IT (interactive, try.js) ============ -->
+    <section class="try-sec" id="try">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="eyebrow">Try it here</span>
+          <h2>Feel it before you <em>download</em></h2>
+          <p>A working copy of the Mac app on a pretend desktop. Drag photos out to the desktop, drop files onto the phone, mirror it and open its apps. Nothing here touches your devices.</p>
+        </div>
+      </div>
+      <div class="try-wide">
+        <div class="try-bar" id="tryBar" aria-label="Things to try"></div>
+        <div class="try-frame" id="tryDemo">
+          <noscript><img src="./shots/mac-one-page-everything-on-the-phone.webp" width="1920" height="1227" alt="Moorway on the Mac: the phone on the left, photos, files and apps on the right."></noscript>
+        </div>
+        <p class="try-mobile">Best with a mouse or trackpad. On a phone you can still tap around.</p>
+        <div class="try-foot" id="tryFoot" hidden>
+          <p>That’s Moorway. Ready for the real thing?</p>
+          <a class="btn btn-cream" href="https://github.com/aurangz3b/moorway/releases/latest/download/Moorway.dmg">Download for Mac — 14-day free trial</a>
+          <a class="btn btn-glass" href="https://github.com/aurangz3b/moorway/releases/latest/download/app-release.apk">Android Companion APK</a>
         </div>
       </div>
     </section>
@@ -582,5 +607,6 @@
     </div>
   </footer>
   <script src="./site.js" defer></script>
+  <script src="./try.js" defer></script>
 </body>
 </html>
