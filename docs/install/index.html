@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Moorway on your Mac and Android phone</title>
+  <meta name="description" content="Step-by-step: install Moorway on your Mac (Privacy & Security → Open Anyway) and the Moorway app on your Android phone (allow the install, Play Protect), then connect them.">
+  <meta name="theme-color" content="#0b2f38">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../favicon-dark-32x32.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    .nav.solid { position: sticky; top: 0; background: rgba(11, 47, 56, .88); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 1px 0 var(--line); }
+    .g-guide { padding: 48px 0 96px; }
+    .g-guide .wrap { max-width: 860px; }
+    .g-back { display: inline-block; margin-bottom: 22px; color: var(--muted); text-decoration: none; font-size: 15px; }
+    .g-back:hover { color: var(--ink); }
+    .g-guide h1 { font-size: clamp(34px, 5vw, 52px); }
+    .g-lede { margin-top: 16px; color: var(--muted); font-size: 18px; max-width: 62ch; }
+    .g-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; }
+    .g-part { margin-top: 64px; scroll-margin-top: 90px; }
+    .g-part > h2 { font-size: clamp(28px, 4vw, 38px); }
+    .g-part > .g-req { margin-top: 10px; color: var(--muted); font-size: 15px; }
+    .g-dl { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    ol.g-steps { list-style: none; counter-reset: step; padding: 0; margin: 28px 0 0; display: grid; gap: 26px; }
+    ol.g-steps > li { counter-increment: step; position: relative; padding-left: 52px; }
+    ol.g-steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #0e3943; background: var(--cream); }
+    ol.g-steps h3 { font-size: 19px; line-height: 1.3; margin-top: 4px; }
+    ol.g-steps p { margin-top: 8px; color: var(--muted); }
+    ol.g-steps p strong, ol.g-steps li > strong { color: var(--ink); }
+    figure.g-shot { margin: 16px 0 0; }
+    figure.g-shot img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line2); box-shadow: 0 18px 50px -24px rgba(0, 0, 0, .7); background: #1c1c1e; }
+    figure.g-shot.g-narrow img { max-width: 320px; }
+    figure.g-shot.g-phone img { max-width: 360px; background: #fff; }
+    figure.g-shot figcaption { margin-top: 8px; font-size: 13.5px; color: var(--dim); }
+    .g-pair-shots { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+    .g-note { margin-top: 18px; padding: 16px 18px; border-radius: 16px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); color: var(--muted); font-size: 15.5px; }
+    .g-note strong { color: var(--ink); }
+    .g-sub { margin-top: 12px; padding-left: 18px; color: var(--muted); }
+    .g-sub li { margin-top: 6px; }
+    .g-tips { margin-top: 18px; display: grid; gap: 14px; }
+    .g-tip { padding: 18px 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+    .g-tip h3 { font-size: 17px; }
+    .g-tip p { margin-top: 6px; color: var(--muted); font-size: 15.5px; }
+    @media (max-width: 640px) { ol.g-steps > li { padding-left: 44px; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav solid">
+    <div class="wrap nav-in">
+      <a class="brand" href="../"><img src="../icon-64.png" srcset="../icon-64.png 2x, ../icon-192.png 3x" alt="" width="30" height="30"><span>Moorway</span></a>
+      <nav class="nav-links" aria-label="Install guide">
+        <a href="#mac">Mac</a>
+        <a href="#android">Android</a>
+        <a href="#connect">Connect</a>
+        <a href="#tips">Tips</a>
+      </nav>
+      <a class="btn btn-cream btn-sm" href="https://github.com/aurangz3b/moorway/releases/latest/download/Moorway.dmg">Download</a>
+    </div>
+  </header>
+
+  <main id="main" class="g-guide">
+    <div class="wrap">
+      <a class="g-back" href="../">← Back to Moorway</a>
+      <h1>Install Moorway on your <em>Mac and phone</em></h1>
+      <p class="g-lede">Two apps: Moorway for Mac and Moorway for Android. It takes about five minutes. Moorway isn't in the Mac App Store or Google Play yet, so the first time, macOS and Android each ask you to confirm. These are the exact screens you'll see.</p>
+      <div class="g-jump">
+        <a class="btn btn-glass btn-sm" href="#mac">1 · On your Mac</a>
+        <a class="btn btn-glass btn-sm" href="#android">2 · On your Android phone</a>
+        <a class="btn btn-glass btn-sm" href="#connect">3 · Connect them</a>
+      </div>
+
+      <!-- ============ MAC ============ -->
+      <section class="g-part" id="mac">
+        <h2>On your Mac</h2>
+        <p class="g-req">macOS 14 Sonoma or later, on an Apple Silicon Mac (M1 or later).</p>
+        <div class="g-dl">
+          <a class="btn btn-cream" href="https://github.com/aurangz3b/moorway/releases/latest/download/Moorway.dmg">Download Moorway for Mac</a>
+        </div>
+
+        <ol class="g-steps">
+          <li>
+            <h3>Open the download and drag Moorway to Applications</h3>
+            <p>Open <strong>Moorway.dmg</strong> from your Downloads, drag <strong>Moorway</strong> onto the <strong>Applications</strong> folder, then open Moorway from Applications.</p>
+          </li>
+          <li>
+            <h3>macOS stops it the first time: click Done</h3>
+            <p>While Moorway is self-signed (not yet notarized by Apple), macOS says it can't check it and offers <strong>Done</strong> or <strong>Move to Bin</strong>. Click <strong>Done</strong>.</p>
+          </li>
+          <li>
+            <h3>Open System Settings → Privacy &amp; Security → Open Anyway</h3>
+            <p>Open <strong>System Settings</strong>, click <strong>Privacy &amp; Security</strong> in the sidebar and scroll down to <strong>Security</strong>. Next to <em>“Moorway” was blocked to protect your Mac</em>, click <strong>Open Anyway</strong>.</p>
+            <figure class="g-shot">
+              <img src="./img/mac-1-open-anyway.webp" width="860" height="272" loading="lazy" alt="System Settings, Privacy and Security: under Security, “Moorway” was blocked to protect your Mac, with an Open Anyway button.">
+              <figcaption>System Settings → Privacy &amp; Security, near the bottom.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <h3>Confirm with Open Anyway, then your password or Touch ID</h3>
+            <p>macOS asks once more: click <strong>Open Anyway</strong> (not Move to Bin). Then use <strong>Touch ID</strong> or click <strong>Use Password…</strong> and type your Mac password.</p>
+            <div class="g-pair-shots">
+              <figure class="g-shot g-narrow">
+                <img src="./img/mac-2-confirm-open.webp" width="308" height="456" loading="lazy" alt="The Open “Moorway”? dialog with Move to Bin, Open Anyway and Done buttons.">
+                <figcaption>Click Open Anyway.</figcaption>
+              </figure>
+              <figure class="g-shot g-narrow">
+                <img src="./img/mac-3-touch-id.webp" width="308" height="432" loading="lazy" alt="Touch ID prompt: use Touch ID or enter an administrator's name and password to continue with Privacy and Security.">
+                <figcaption>Touch ID, or Use Password….</figcaption>
+              </figure>
+            </div>
+          </li>
+          <li>
+            <h3>Done: Moorway opens</h3>
+            <p>From now on it opens like any other app. If you install a newer version later, macOS may ask once more in the same place.</p>
+          </li>
+        </ol>
+        <div class="g-note"><strong>On macOS 14 Sonoma</strong> you can also Control-click Moorway in Applications and choose <strong>Open</strong>. Newer macOS versions only offer the Privacy &amp; Security route above.</div>
+      </section>
+
+      <!-- ============ ANDROID ============ -->
+      <section class="g-part" id="android">
+        <h2>On your Android phone</h2>
+        <p class="g-req">Android 8.0 or later. Do these steps on the phone.</p>
+        <div class="g-dl">
+          <a class="btn btn-cream" href="https://github.com/aurangz3b/moorway/releases/latest/download/app-release.apk">Download Moorway for Android (APK)</a>
+        </div>
+
+        <ol class="g-steps">
+          <li>
+            <h3>Download the APK on the phone</h3>
+            <p>Open this page on your phone and tap the button above. If the browser warns that the file might be harmful, tap <strong>Download anyway</strong>.</p>
+          </li>
+          <li>
+            <h3>Open it, and allow installs from that app once</h3>
+            <p>Tap the finished download (or find <strong>app-release.apk</strong> in <strong>Files → Downloads</strong>). If Android says it isn't allowed to install unknown apps from this source, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, go back and tap <strong>Install</strong>.</p>
+          </li>
+          <li>
+            <h3>If Play Protect warns you: More details → Install anyway</h3>
+            <p>Google Play Protect checks apps from outside the Play Store and may say it doesn't recognise Moorway. Tap <strong>More details</strong>, then <strong>Install anyway</strong> (or <strong>Install without scanning</strong>).</p>
+          </li>
+          <li>
+            <h3>No “Install anyway”? Pause Play Protect for a day</h3>
+            <p>Some phones block the install with no way past it. Pause scanning instead (it turns itself back on the next day):</p>
+            <ul class="g-sub">
+              <li>Open the <strong>Play Store</strong>, tap your profile picture, then <strong>Play Protect</strong> and the <strong>⚙</strong> (settings) icon.</li>
+              <li>Turn off <strong>Scan apps with Play Protect</strong>. You don't need to change “Improve harmful app detection”.</li>
+            </ul>
+            <figure class="g-shot g-phone">
+              <img src="./img/android-1-play-protect-settings.webp" width="720" height="570" loading="lazy" alt="Play Protect settings with the Scan apps with Play Protect switch on.">
+              <figcaption>Play Store → profile → Play Protect → ⚙</figcaption>
+            </figure>
+            <p>When it asks <em>Pause app scanning instead?</em>, tap <strong>Pause</strong>, not Turn off. Then go back to the APK and install it.</p>
+            <figure class="g-shot g-phone">
+              <img src="./img/android-2-pause-scanning.webp" width="648" height="956" loading="lazy" alt="Google Play Protect dialog: Pause app scanning instead? with Pause, Turn off and Cancel.">
+              <figcaption>Tap Pause: scanning comes back by itself the next day.</figcaption>
+            </figure>
+            <p>Once Moorway is installed you can turn scanning straight back on: <strong>Play Protect → Turn on</strong>.</p>
+            <figure class="g-shot g-phone">
+              <img src="./img/android-3-turn-back-on.webp" width="720" height="274" loading="lazy" alt="Play Protect overview: Turn on Play Protect scanning, with a Turn on link.">
+              <figcaption>Play Protect → Turn on, after the install.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <h3>Open Moorway and allow what it asks</h3>
+            <p>Allow <strong>notifications</strong>, and <strong>Photos and videos</strong> so your Mac can back up photos over Wi-Fi. For your phone's notifications on the Mac, turn on <strong>notification access</strong> when Moorway asks. To keep it connected, set Moorway's <strong>Battery</strong> to <strong>Unrestricted</strong> (App info → Battery).</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ CONNECT ============ -->
+      <section class="g-part" id="connect">
+        <h2>Connect them</h2>
+        <ol class="g-steps">
+          <li>
+            <h3>On the Mac, show the code</h3>
+            <p>Moorway shows a QR code and six digits the first time. Later, click your phone's name at the top left and choose <strong>Add a phone</strong>.</p>
+          </li>
+          <li>
+            <h3>On the phone, scan it</h3>
+            <p>In Moorway on the phone, tap <strong>Scan QR code</strong> and point it at your Mac, or tap <strong>Enter PIN</strong> and type the six digits. With the phone plugged into the Mac by cable, you can also click <strong>Pair over the cable</strong> on the Mac: no code needed.</p>
+          </li>
+          <li>
+            <h3>That's it: they're tied up</h3>
+            <p>Copied text, notifications, Ring and sending files work over your Wi-Fi, encrypted between the two. For files, photos and mirroring, plug the phone in by cable once: Moorway keeps a wireless link ready after you unplug.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ TIPS ============ -->
+      <section class="g-part" id="tips">
+        <h2>Good to know</h2>
+        <div class="g-tips">
+          <div class="g-tip">
+            <h3>After the phone restarts</h3>
+            <p>Android turns Wireless debugging off when it restarts. Add its Quick Settings tile once (Developer options → Quick settings developer tiles → Wireless debugging), then a single tap reconnects Moorway.</p>
+          </div>
+          <div class="g-tip">
+            <h3>Need a hand?</h3>
+            <p>Email <a href="mailto:moorwayapps@gmail.com">moorwayapps@gmail.com</a>. We usually reply within a day.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="brand" href="../"><img src="../icon-64.png" srcset="../icon-64.png 2x, ../icon-192.png 3x" alt="" width="26" height="26"><span>Moorway</span></a>
+        <div class="foot-meta">© 2026 Moorway · Operated by Aurangzeb · India</div>
+      </div>
+      <nav class="foot-links" aria-label="Legal">
+        <a href="../terms/">Terms of Service</a>
+        <a href="../refunds/">Refund Policy</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="mailto:moorwayapps@gmail.com">moorwayapps@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
